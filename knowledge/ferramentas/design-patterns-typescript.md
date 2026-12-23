@@ -1,10 +1,16 @@
 ---
 id: FER-051
-nome: "Design Patterns in TypeScript"
-categoria: "engenharia-estudo"
-tipo: "open-source"
-url: "https://github.com/RefactoringGuru/design-patterns-typescript"
-tags: [ferramenta, engenharia-estudo, open-source]
+nome: Design Patterns in TypeScript
+categoria: engenharia-estudo
+tipo: open-source
+url: https://github.com/RefactoringGuru/design-patterns-typescript
+tags:
+- ferramenta
+- engenharia-estudo
+- open-source
+resource_type: tool
+title: Design Patterns in TypeScript
+status: avaliar
 ---
 
 # Design Patterns in TypeScript
@@ -24,5 +30,5 @@ Padrão de referência para desenvolvimento de bots, integrações e softwares m
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

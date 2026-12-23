@@ -1,10 +1,16 @@
 ---
 id: FER-043
-nome: "Rytr"
-categoria: "copywriting-marketing"
-tipo: "saas-freemium"
-url: "https://rytr.me/"
-tags: [ferramenta, copywriting-marketing, saas-freemium]
+nome: Rytr
+categoria: copywriting-marketing
+tipo: saas-freemium
+url: https://rytr.me/
+tags:
+- ferramenta
+- copywriting-marketing
+- saas-freemium
+resource_type: tool
+title: Rytr
+status: avaliar
 ---
 
 # Rytr
@@ -24,5 +30,5 @@ Redação em massa de copys persuasivas para testes de ofertas e landing pages d
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

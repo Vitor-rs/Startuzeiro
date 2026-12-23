@@ -1,10 +1,16 @@
 ---
 id: FER-029
-nome: "Free Design Resources"
-categoria: "design-assets"
-tipo: "banco-de-assets"
-url: "https://freedesignresources.net/"
-tags: [ferramenta, design-assets, banco-de-assets]
+nome: Free Design Resources
+categoria: design-assets
+tipo: banco-de-assets
+url: https://freedesignresources.net/
+tags:
+- ferramenta
+- design-assets
+- banco-de-assets
+resource_type: tool
+title: Free Design Resources
+status: avaliar
 ---
 
 # Free Design Resources
@@ -24,5 +30,5 @@ Construção de páginas de vendas profissionais e criativos de alto padrão com
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

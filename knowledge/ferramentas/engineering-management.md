@@ -1,10 +1,16 @@
 ---
 id: FER-053
-nome: "Engineering Management"
-categoria: "engenharia-estudo"
-tipo: "open-source"
-url: "https://github.com/charlax/engineering-management"
-tags: [ferramenta, engenharia-estudo, open-source]
+nome: Engineering Management
+categoria: engenharia-estudo
+tipo: open-source
+url: https://github.com/charlax/engineering-management
+tags:
+- ferramenta
+- engenharia-estudo
+- open-source
+resource_type: tool
+title: Engineering Management
+status: avaliar
 ---
 
 # Engineering Management
@@ -24,5 +30,5 @@ Diretrizes para organização de processos, produtividade e governança de tecno
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

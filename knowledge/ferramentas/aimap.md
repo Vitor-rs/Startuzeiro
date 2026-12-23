@@ -1,10 +1,16 @@
 ---
 id: FER-007
-nome: "Aimap"
-categoria: "osint-investigacao"
-tipo: "open-source"
-url: "https://github.com/BishopFox/aimap"
-tags: [ferramenta, osint-investigacao, open-source]
+nome: Aimap
+categoria: osint-investigacao
+tipo: open-source
+url: https://github.com/BishopFox/aimap
+tags:
+- ferramenta
+- osint-investigacao
+- open-source
+resource_type: tool
+title: Aimap
+status: avaliar
 ---
 
 # Aimap
@@ -24,5 +30,5 @@ Varredura de brechas em sistemas concorrentes e descoberta de APIs de IA desprot
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

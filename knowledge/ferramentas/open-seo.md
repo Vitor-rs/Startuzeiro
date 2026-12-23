@@ -1,10 +1,16 @@
 ---
 id: FER-013
-nome: "Open SEO"
-categoria: "scraping-automacao"
-tipo: "open-source"
-url: "https://github.com/every-app/open-seo"
-tags: [ferramenta, scraping-automacao, open-source]
+nome: Open SEO
+categoria: scraping-automacao
+tipo: open-source
+url: https://github.com/every-app/open-seo
+tags:
+- ferramenta
+- scraping-automacao
+- open-source
+resource_type: tool
+title: Open SEO
+status: avaliar
 ---
 
 # Open SEO
@@ -24,5 +30,5 @@ Prestação de serviços de auditoria de SEO local para negócios sem incorrer n
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

@@ -1,0 +1,37 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("pesquisas")'
+    - 'file.name != "README.md"'
+
+properties:
+  note.id:
+    displayName: "ID"
+  note.title:
+    displayName: "Título"
+  note.niche:
+    displayName: "Nicho"
+  note.target_markets:
+    displayName: "Mercados"
+  note.currency:
+    displayName: "Moeda"
+  note.status:
+    displayName: "Status"
+  note.created_at:
+    displayName: "Data"
+
+views:
+  - type: table
+    name: "Dossiês de Pesquisa"
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - id
+      - file.name
+      - title
+      - niche
+      - target_markets
+      - currency
+      - status
+      - created_at

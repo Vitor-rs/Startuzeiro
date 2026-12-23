@@ -1,10 +1,16 @@
 ---
 id: FER-050
-nome: "Ponytail"
-categoria: "engenharia-estudo"
-tipo: "open-source"
-url: "https://github.com/dietrichgebert/ponytail"
-tags: [ferramenta, engenharia-estudo, open-source]
+nome: Ponytail
+categoria: engenharia-estudo
+tipo: open-source
+url: https://github.com/dietrichgebert/ponytail
+tags:
+- ferramenta
+- engenharia-estudo
+- open-source
+resource_type: tool
+title: Ponytail
+status: avaliar
 ---
 
 # Ponytail
@@ -24,5 +30,5 @@ Alinhamento com o princípio do Startuzeiro: garantir que as soluções tenham c
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

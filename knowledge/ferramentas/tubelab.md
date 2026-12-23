@@ -1,10 +1,16 @@
 ---
 id: FER-023
-nome: "TubeLab"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://tubelab.net/"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: TubeLab
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://tubelab.net/
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: TubeLab
+status: avaliar
 ---
 
 # TubeLab
@@ -24,5 +30,5 @@ Pesquisa de mercado para abertura de canais no YouTube em nichos com alto CPM e 
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

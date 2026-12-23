@@ -1,10 +1,16 @@
 ---
 id: FER-055
-nome: "LazyLines (RHEIS)"
-categoria: "servicos-consultoria"
-tipo: "servico-web"
-url: "https://www.rheis.com.br/product-page/lazylines"
-tags: [ferramenta, servicos-consultoria, servico-web]
+nome: LazyLines (RHEIS)
+categoria: servicos-consultoria
+tipo: servico-web
+url: https://www.rheis.com.br/product-page/lazylines
+tags:
+- ferramenta
+- servicos-consultoria
+- servico-web
+resource_type: tool
+title: LazyLines (RHEIS)
+status: avaliar
 ---
 
 # LazyLines (RHEIS)
@@ -24,5 +30,5 @@ Referência e benchmarking de precificação e oferta de serviços corporativos 
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

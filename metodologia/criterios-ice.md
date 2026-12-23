@@ -1,42 +1,50 @@
-# Critérios de Priorização: Score ICE
+# Critérios de Priorização: Score ICE Internacional
 
-Para evitar gastar semanas em ideias sedutoras mas de baixo retorno, usamos o framework **ICE** adaptado para o Startuzeiro.
+Para evitar gastar semanas em ideias sedutoras mas de baixo retorno, usamos **uma única fórmula** de priorização em todo o Startuzeiro v2:
 
-Cada oportunidade é avaliada em 3 fatores de **1 a 10**:
+$$\text{ICE} = I \times C \times E \quad (\text{escala de } 1 \text{ a } 1.000)$$
 
-$$\text{ICE Score} = \text{Impacto} \times \text{Confiança} \times \text{Facilidade}$$
-*(Ou média simples: $(I + C + E) / 3$)*
-
----
-
-## 1. Impacto (I) — Quanto dinheiro ou escala isso pode gerar?
-
-- **1-3 (Baixo):** Renda extra pequena pontual (< R$ 1.000), dependente 100% de esforço braçal contínuo sem recorrência.
-- **4-6 (Médio):** Renda recorrente moderada (R$ 2.000 a R$ 8.000/mês) ou ticket médio razoável.
-- **7-10 (Alto):** Potencial de escalar além de R$ 15.000+/mês, modelo SaaS, serviço de alto valor (high-ticket) ou produto digital de alta margem.
+*(Não use média simples `(I+C+E)/3` — mantenha a escala multiplicativa para separar claramente oportunidades medianas de apostas excepcionais.)*
 
 ---
 
-## 2. Confiança (C) — Quão comprovada está essa oportunidade?
+## 1. Os 3 Fatores (1 a 10)
 
-- **1-3 (Baixa):** "Acho que as pessoas comprariam isso", apenas uma ideia na cabeça sem nenhuma evidência externa.
-- **4-6 (Média):** Concorrentes faturando comprovadamente com isso, anúncios ativos na biblioteca de anúncios do Facebook, pessoas reclamando da concorrência na internet.
-- **7-10 (Alta):** Clientes em potencial disseram "eu pagaria por isso agora", ou já validamos algo similar no passado com dados.
+### Impacto (`ice_i`) — Potencial de receita e escala
+- **1–3 (Baixo):** renda pontual (< R$ 1.000 eq.), 100% dependente de hora trabalhada sem recorrência.
+- **4–6 (Médio):** recorrência moderada (R$ 2.000–5.000 eq./mês) ou margem apertada.
+- **7–10 (Alto):** caminho realista para **R$ 5.000–15.000+ eq./mês** por nicho (em qualquer moeda/país), alta margem ou recorrência (SaaS, serviço produtizado, afiliado recorrente, mídia).
+
+### Confiança (`ice_c`) — Nível de evidência externa
+- **1–3 (Baixa):** apenas palpite ou tendência de rede social sem prova de pagamento.
+- **4–6 (Média):** concorrentes faturando, anúncios ativos há 60+ dias, reclamações reais 1–3★ ou demanda de busca comprovada.
+- **7–10 (Alta):** clientes reais demonstraram disposição a pagar, pré-venda validada ou dados históricos claros.
+
+### Facilidade (`ice_e`) — Velocidade e custo para validar
+- **1–3 (Difícil):** exige meses de código, burocracia pesada ou > R$ 1.500 eq. antes do 1º cliente.
+- **4–6 (Médio):** MVP em 1–2 semanas com ferramentas existentes e baixo custo (< R$ 300 eq.).
+- **7–10 (Muito Fácil):** teste falseável em 24h–7 dias com outreach direto, serviço manual ou landing page simples.
 
 ---
 
-## 3. Facilidade (E - Ease) — Quão rápido e barato é validar?
+## 2. Gate Obrigatório de Viabilidade Internacional / Recebimento
 
-- **1-3 (Difícil):** Exige meses de desenvolvimento, equipamentos caros, licenças complexas ou investimento financeiro alto (> R$ 1.500) antes de ter o 1º cliente.
-- **4-6 (Médio):** Pode ser montado em 1 ou 2 semanas usando ferramentas No-Code / Low-Code ([[n8n]], WordPress, Airtable) e custo inicial < R$ 300.
-- **7-10 (Muito Fácil):** Pode ser testado em 24-48 horas apenas com mensagem direta, landing page gratuita ou venda de serviço manual.
+Nenhuma oportunidade avança para `validando` sem responder:
+1. **`target_markets`:** qual(is) país(es)/região(ões) e idioma? (EUA, Europa, UK, DACH, LATAM, Brasil, Global — **sem viés exclusivo para um único país**.)
+2. **`currency`:** em que moeda o cliente paga? (`USD`, `EUR`, `GBP`, `BRL`, etc.)
+3. **`payment_rail`:** qual trilho real traz o dinheiro ao Brasil?
+   - **SaaS / Produto digital global:** Merchant of Record (**Paddle**, **Lemon Squeezy**, **Polar.sh**) ou **Stripe** (quando aplicável).
+   - **Afiliados internacionais:** PartnerStack, Impact, Rewardful, Lemon Squeezy Affiliates, Amazon.
+   - **Serviços B2B / Freelance global:** Wise, Payoneer, Husky, Deel, Upwork.
+   - **Brasil:** Pix, Asaas, Stripe BR, Mercado Pago.
+4. **`distribution_channel`:** como chegar aos primeiros 10 clientes pagantes?
 
 ---
 
-## Tabela de Decisão Rápida
+## 3. Tabela de Decisão Rápida
 
-| Score Médio | Classificação | Ação Recomendada |
-| :--- | :--- | :--- |
-| **8.0 - 10.0** | 🔥 Prioridade Máxima | Iniciar experimento imediato em até 48h |
-| **6.0 - 7.9** | ⚡ Boa Oportunidade | Aprofundar investigação e mapear concorrência |
-| **< 6.0** | 🧊 Banho-Maria | Manter anotado ou descartar para não roubar foco |
+| Score ICE (`I × C × E`) | Classificação | Ação |
+| :---: | :--- | :--- |
+| **500 – 1.000** | Prioridade Máxima | Rodar `/criticar` e abrir `/experimento` de ≤7 dias |
+| **250 – 499** | Boa Oportunidade | Aprofundar dossiê `/dossie` e validar brecha competitiva |
+| **< 250** | Baixa Prioridade | Manter em `descoberta` ou mover para `archive/` |

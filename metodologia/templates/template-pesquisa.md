@@ -1,59 +1,44 @@
 ---
 id: PESQ-000
-tema: "Tema da Investigação"
-alvo: "Mercado / Concorrentes / Ferramenta"
-data: 2026-09-22
-fontes_consultadas:
-  - web
-  - firecrawl
-  - biblioteca_anuncios
+resource_type: research
+title: "Tema da Investigação"
+niche: "slug-do-nicho"
+target_markets:
+  - Global
+currency: USD
+status: em_andamento # [em_andamento | concluida]
+sources:
+  - scrapling
+  - keenable
+  - bright-data
+topics: []
+created_at: 2026-12-22
 tags: [pesquisa, mercado]
 ---
 
 # PESQ-000: Tema da Investigação
 
 ## 1. Pergunta Central
-
-*Qual pergunta exata esta investigação precisa responder?*
-
----
+*Qual decisão de negócio esta pesquisa precisa destravar?*
 
 ## 2. Metodologia de Coleta
-
-- **Instrumentos utilizados:** *(Ex: Firecrawl, busca semântica, consulta manual no Google, análise de páginas)*
-- **Data da coleta:**
-
----
+- **Instrumentos:** *(Scrapling MCP / Keenable / Bright Data / Chrome DevTools / PyMuPDF4LLM)*
+- **Data:**
 
 ## 3. Principais Descobertas
+*Fatos verificados com citação de URL.*
 
-*Resumo dos pontos mais relevantes encontrados.*
+## 4. Tabela Comparativa de Players
+| Nome | URL | País / Mercado | Moeda / Preço | Canal / Presença | Reclamações / Brechas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Player 1 | | | | | |
 
----
+## 5. Lacunas e Oportunidades Exploráveis
+- O que os incumbentes ignoram ou cobram caro demais?
+- Reclamações recorrentes (1–3★) comprovadas.
 
-## 4. Tabela Comparativa de Soluções / Players
+## 6. Fontes e URLs Verificadas
+-
 
-| Nome | URL | Proposta de Valor | Preço | Tráfego / Presença |
-| :--- | :--- | :--- | :--- | :--- |
-| Player 1 | | | | |
-| Player 2 | | | | |
-
----
-
-## 5. Brechas e Oportunidades Identificadas
-
-- O que quase todos os concorrentes ignoram?
-- Qual reclamação é recorrente dos usuários?
-
----
-
-## 6. Links & Evidências Coletadas
-
-- Link 1
-- Link 2
-
----
-
-## 7. Oportunidades Conectadas
-
-- [[OPP-000]]
+## 7. Conexões
+- `[[OPP-000]]`

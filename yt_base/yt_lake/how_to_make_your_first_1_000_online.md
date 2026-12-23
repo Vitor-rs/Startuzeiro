@@ -1,12 +1,26 @@
 ---
-video_id: "CzDTaLqozlQ"
-titulo_original: "How to make your first $1,000 online"
-canal: "Ali Abdaal"
-data_publicacao: "Sep 7, 2026"
-visualizacoes: "249,773 views"
-url_original: "https://www.youtube.com/watch?v=CzDTaLqozlQ"
-data_transcricao: "2026-09-22 01:47:13"
-tags: [youtube, transcricao, yt_lake]
+id: YT-CzDTaLqozlQ
+video_id: CzDTaLqozlQ
+resource_type: video
+title: How to make your first $1,000 online
+channel: Ali Abdaal
+publish_date: Sep 7, 2026
+duration_min: '-'
+word_count: 6864
+chapters_count: 0
+views: 249,773 views
+url: https://www.youtube.com/watch?v=CzDTaLqozlQ
+summary: '[0.08s] In this video, we''re going to break down [1.04s] the 1K ladder
+  for the step-by-step [3.12s] approach to make your first $1,000 [4.72s] online.
+  If you actually just follow the [6.56s] instructions in this video...'
+topics: []
+status: raw
+created_at: '2026-09-22 01:47:13'
+engine: youtube-transcript-api + yt-dlp (free)
+tags:
+- youtube
+- transcricao
+- yt_lake
 ---
 
 # How to make your first $1,000 online
@@ -20,7 +34,7 @@ tags: [youtube, transcricao, yt_lake]
 
 ## 📌 Assunto Resumido
 
-Try Stanley and turn one video into posts for every platform. Get started here 👉 <https://x.getstanley.ai/r/aliabdaal> #StanleyPartner
+[0.08s] In this video, we're going to break down [1.04s] the 1K ladder for the step-by-step [3.12s] approach to make your first $1,000 [4.72s] online. If you actually just follow the [6.56s] instructions in this video...
 
 ---
 

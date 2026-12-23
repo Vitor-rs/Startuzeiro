@@ -1,10 +1,16 @@
 ---
 id: FER-015
-nome: "AI Website Cloner Template"
-categoria: "scraping-automacao"
-tipo: "open-source"
-url: "https://github.com/JCodesMore/ai-website-cloner-template"
-tags: [ferramenta, scraping-automacao, open-source]
+nome: AI Website Cloner Template
+categoria: scraping-automacao
+tipo: open-source
+url: https://github.com/JCodesMore/ai-website-cloner-template
+tags:
+- ferramenta
+- scraping-automacao
+- open-source
+resource_type: tool
+title: AI Website Cloner Template
+status: avaliar
 ---
 
 # AI Website Cloner Template
@@ -24,5 +30,5 @@ Recriação ultrarrápida de estruturas de landing pages de alta conversão para
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

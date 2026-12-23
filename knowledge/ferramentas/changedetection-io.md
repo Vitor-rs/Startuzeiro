@@ -1,10 +1,16 @@
 ---
 id: FER-014
-nome: "Changedetection.io"
-categoria: "scraping-automacao"
-tipo: "open-source"
-url: "https://github.com/dgtlmoon/changedetection.io"
-tags: [ferramenta, scraping-automacao, open-source]
+nome: Changedetection.io
+categoria: scraping-automacao
+tipo: open-source
+url: https://github.com/dgtlmoon/changedetection.io
+tags:
+- ferramenta
+- scraping-automacao
+- open-source
+resource_type: tool
+title: Changedetection.io
+status: avaliar
 ---
 
 # Changedetection.io
@@ -24,5 +30,5 @@ Monitoramento 24/7 de tabelas de preços de concorrentes, alertas de reposição
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

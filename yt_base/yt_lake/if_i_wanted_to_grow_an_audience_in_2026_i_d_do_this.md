@@ -1,12 +1,26 @@
 ---
-video_id: "Jmkq5RLjm0U"
-titulo_original: "If I Wanted To Grow An Audience In 2026, I'd Do This"
-canal: "Alex Hormozi"
-data_publicacao: "Mar 14, 2026"
-visualizacoes: "438,278 views"
-url_original: "https://www.youtube.com/watch?v=Jmkq5RLjm0U"
-data_transcricao: "2026-09-22 01:37:24"
-tags: [youtube, transcricao, yt_lake]
+id: YT-Jmkq5RLjm0U
+video_id: Jmkq5RLjm0U
+resource_type: video
+title: If I Wanted To Grow An Audience In 2026, I'd Do This
+channel: Alex Hormozi
+publish_date: Mar 14, 2026
+duration_min: '-'
+word_count: 38447
+chapters_count: 0
+views: 438,278 views
+url: https://www.youtube.com/watch?v=Jmkq5RLjm0U
+summary: '[0.08s] In the last 12 months, my social media [1.76s] hit a grand total
+  of three billion [3.28s] impressions and brought in four and a [6.24s] that, I managed
+  to break the world [7.52s] record for the fastest selling'
+topics: []
+status: raw
+created_at: '2026-09-22 01:37:24'
+engine: youtube-transcript-api + yt-dlp (free)
+tags:
+- youtube
+- transcricao
+- yt_lake
 ---
 
 # If I Wanted To Grow An Audience In 2026, I'd Do This
@@ -20,7 +34,7 @@ tags: [youtube, transcricao, yt_lake]
 
 ## 📌 Assunto Resumido
 
-Get your free personalized $100M scaling roadmap: <https://www.acquisition.com/roadmap>
+[0.08s] In the last 12 months, my social media [1.76s] hit a grand total of three billion [3.28s] impressions and brought in four and a [6.24s] that, I managed to break the world [7.52s] record for the fastest selling
 
 ---
 

@@ -1,10 +1,16 @@
 ---
 id: FER-019
-nome: "Remotion"
-categoria: "video-conteudo"
-tipo: "open-source"
-url: "https://github.com/remotion-dev/remotion"
-tags: [ferramenta, video-conteudo, open-source]
+nome: Remotion
+categoria: video-conteudo
+tipo: open-source
+url: https://github.com/remotion-dev/remotion
+tags:
+- ferramenta
+- video-conteudo
+- open-source
+resource_type: tool
+title: Remotion
+status: avaliar
 ---
 
 # Remotion
@@ -24,5 +30,5 @@ Construção de micro-SaaS de vídeos personalizados ou criação automatizada d
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

@@ -1,10 +1,16 @@
 ---
 id: FER-031
-nome: "Pictalio"
-categoria: "video-conteudo"
-tipo: "banco-de-assets"
-url: "https://pictalio.com/"
-tags: [ferramenta, video-conteudo, banco-de-assets]
+nome: Pictalio
+categoria: video-conteudo
+tipo: banco-de-assets
+url: https://pictalio.com/
+tags:
+- ferramenta
+- video-conteudo
+- banco-de-assets
+resource_type: tool
+title: Pictalio
+status: avaliar
 ---
 
 # Pictalio
@@ -24,5 +30,5 @@ Vídeos de fundo para reels motivacionais, reflexões com voz de IA e anúncios 
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

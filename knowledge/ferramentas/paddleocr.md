@@ -1,10 +1,16 @@
 ---
 id: FER-018
-nome: "PaddleOCR"
-categoria: "scraping-automacao"
-tipo: "open-source"
-url: "https://github.com/PADDLEPADDLE/PADDLEOCR"
-tags: [ferramenta, scraping-automacao, open-source]
+nome: PaddleOCR
+categoria: scraping-automacao
+tipo: open-source
+url: https://github.com/PADDLEPADDLE/PADDLEOCR
+tags:
+- ferramenta
+- scraping-automacao
+- open-source
+resource_type: tool
+title: PaddleOCR
+status: avaliar
 ---
 
 # PaddleOCR
@@ -24,5 +30,5 @@ Processamento e automação de documentos não estruturados (notas fiscais, card
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

@@ -1,55 +1,45 @@
 ---
 id: EXP-000
-oportunidade_vinculada: "[[OPP-000]]"
-tipo: "outreach" # [outreach | landing_page | trafego_pago | servico_manual | prototipo]
-status: "planejado" # [planejado | em_execucao | concluido | cancelado]
-orcamento_gasto: 0.00
-data_inicio: 2026-09-22
-data_fim: 
-resultado_final: "pendente" # [sucesso | inconclusivo | falha]
+resource_type: experiment
+opportunity_id: "OPP-000"
+title: "Nome do Experimento Isolado"
+type: outreach # [outreach | landing_page | trafego_pago | servico_manual | prototipo]
+status: planejado # [planejado | em_execucao | concluido | cancelado]
+currency: USD
+budget_max: 20
+budget_spent: 0
+result: pendente # [sucesso | inconclusivo | falha | pendente]
+created_at: 2026-12-22
+end_date: ""
+tags: [experimento]
 ---
 
 # EXP-000: Nome do Experimento
 
-## 1. Hipótese a ser Testada
->
-> *"Se [fizermos esta ação], [esta taxa ou número de pessoas] reagirá favoravelmente."*
+> **Regra de isolamento:** este experimento mora em `experimentos/EXP-000/README.md` e avalia exclusivamente a `[[OPP-000]]`.
 
----
+## 1. Hipótese Falseável
+> *"Se [fizermos X], [métrica Y] atingirá [meta Z] em até 7 dias."*
 
-## 2. Métrica de Sucesso (Critério Objetivo)
+## 2. Critérios Objetivos
+- **Sucesso:**
+- **Falha / Kill:**
 
-- **Métrica Primária:** *(Ex: Pelo menos 2 vendas confirmadas, ou 15% de resposta positiva em 30 abordagens)*
-- **Condição de Insucesso:** *(Ex: Menos de 5% de taxa de resposta ou zero interesse após 40 contatos)*
-
----
-
-## 3. Plano de Execução & Recursos
-
-- **Orçamento máximo:** R$
-- **Tempo limite:** X dias
-- **Canais:** *(WhatsApp, Instagram DM, E-mail frio, Google Ads)*
-- **Ferramentas utilizadas:**
-
----
+## 3. Plano de Execução
+- **Orçamento máximo:**
+- **Prazo:** ≤7 dias
+- **Canal de distribuição:**
+- **Ferramentas usadas:**
 
 ## 4. Dados Brutos & Amostra
-
-*(Tabelas, contatos abordados, dados anonimizados guardados na pasta `dados/`)*
-
----
+*(Armazene CSVs/JSONs brutos em `datasets/raw/` e processados em `datasets/processed/`.)*
 
 ## 5. Resultados Quantitativos
-
-- **Contatos / Impressões:**
-- **Cliques / Conversões:**
+- **Impressões / Contatos:**
+- **Respostas / Cliques:**
+- **Conversões / Pagamentos:**
 - **Taxa de Conversão:**
-- **Custo por Lead/Conversão:** R$
 
----
-
-## 6. Aprendizados & Conclusão
-
-- O que funcionou?
-- O que o cliente realmente disse quando confrontado com a oferta?
-- **Decisão:** Avançar para execução ou Descartar?
+## 6. Aprendizado e Decisão
+- O que o mercado respondeu de fato?
+- **Decisão:** `executando` | `pivot` | `arquivada`

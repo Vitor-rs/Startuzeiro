@@ -1,10 +1,16 @@
 ---
 id: FER-046
-nome: "Tome AI"
-categoria: "apresentacoes-pitch"
-tipo: "saas-freemium"
-url: "https://tomeapp.ai/"
-tags: [ferramenta, apresentacoes-pitch, saas-freemium]
+nome: Tome AI
+categoria: apresentacoes-pitch
+tipo: saas-freemium
+url: https://tomeapp.ai/
+tags:
+- ferramenta
+- apresentacoes-pitch
+- saas-freemium
+resource_type: tool
+title: Tome AI
+status: avaliar
 ---
 
 # Tome AI
@@ -24,5 +30,5 @@ Criação de apresentações comerciais de vendas altamente visuais e diferencia
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

@@ -1,10 +1,16 @@
 ---
 id: FER-020
-nome: "AutoClip MVP"
-categoria: "video-conteudo"
-tipo: "open-source"
-url: "https://github.com/zhouxiaoka/autoclip_mvp"
-tags: [ferramenta, video-conteudo, open-source]
+nome: AutoClip MVP
+categoria: video-conteudo
+tipo: open-source
+url: https://github.com/zhouxiaoka/autoclip_mvp
+tags:
+- ferramenta
+- video-conteudo
+- open-source
+resource_type: tool
+title: AutoClip MVP
+status: avaliar
 ---
 
 # AutoClip MVP
@@ -24,5 +30,5 @@ Operação de canais de cortes automatizados no YouTube e TikTok para monetizaç
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

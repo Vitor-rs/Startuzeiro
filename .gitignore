@@ -1,60 +1,43 @@
-# Python
+# Ambiente & Segredos (NUNCA versionar chaves reais)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Python / uv
+.venv/
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
+.pytest_cache/
 
-# Virtual Environments
-.venv/
-env/
-venv/
-ENV/
-
-# uv
-.uv/
-
-# Environment Variables & Secrets
-.env
-.env.*
-*.local
-credentials.json
-secrets.yaml
-
-# Datasets & Big Files
+# DuckDB Lakehouse & Dados Brutos/Processados
+datasets/lakehouse.duckdb
+datasets/lakehouse.duckdb.wal
 datasets/raw/*
 !datasets/raw/.gitkeep
 datasets/processed/*
 !datasets/processed/.gitkeep
-*.sqlite3
-*.db
+datasets/docs/*.pdf
+datasets/docs/*.epub
+datasets/docs/*.docx
+datasets/docs/*.pptx
+datasets/docs/*.xlsx
 
-# Obsidian specific (mantém plugins/configurações, mas ignora dados de sessão/workspace local)
-.obsidian/workspace*
-.obsidian/cache/
+# Obsidian (estado de janela local)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
 
-# OS / Editor
+# VS Code (caminhos específicos da máquina)
+.vscode/
+
+# Sistema Operacional
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/settings.json
+desktop.ini
 *.tmp
-
-# Firecrawl cache & temp
-.firecrawl/
-
+*.log

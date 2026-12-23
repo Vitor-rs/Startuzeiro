@@ -1,10 +1,16 @@
 ---
 id: FER-012
-nome: "Comp AI CRM"
-categoria: "agentes-ia"
-tipo: "open-source"
-url: "https://github.com/trycompai/crm"
-tags: [ferramenta, agentes-ia, open-source]
+nome: Comp AI CRM
+categoria: agentes-ia
+tipo: open-source
+url: https://github.com/trycompai/crm
+tags:
+- ferramenta
+- agentes-ia
+- open-source
+resource_type: tool
+title: Comp AI CRM
+status: avaliar
 ---
 
 # Comp AI CRM
@@ -24,5 +30,5 @@ Base técnica para estruturação de agências de prospecção e atendimento com
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

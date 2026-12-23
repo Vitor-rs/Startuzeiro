@@ -1,107 +1,88 @@
-# ⚡ Startuzeiro
+# Startuzeiro v2
 
-> *"Laboratório de inteligência de mercado, investigação e experimentos práticos para criar negócios digitais viáveis."*
-
-O **Startuzeiro** é um monorepo investigativo. Ele não é uma aplicação ou sistema complexo; é uma **bancada de testes e documentador de hipóteses**, focado em descobrir o que realmente dá dinheiro (automação, marketing digital, IA aplicada, SaaS enxuto, afiliados e serviços) antes de escrever milhares de linhas de código.
-
----
-
-## 🧭 Princípio Fundamental
-
-> **"A infraestrutura deve ser menor que a pesquisa."**  
-> Se um documento de validação tem 300 linhas e o código para gerenciá-lo tem 2.000 linhas, algo saiu errado. A fonte de verdade é simples, portável e à prova de obsolescência: **Git + Markdown + YAML**.
+> **Laboratório agêntico enxuto para descobrir, pesquisar, criticar e validar oportunidades de negócio em qualquer país ou moeda.**  
+> *Princípio #1: A infraestrutura deve ser menor que a pesquisa.*
 
 ---
 
-## 🏛️ A Arquitetura do Laboratório
-
-| Papel | Ferramenta | Como opera |
-| :--- | :--- | :--- |
-| **Fonte de Verdade** | Git + GitHub | Versionamento, histórico de decisões e backup central |
-| **Formato Universal** | Markdown + YAML | Documentação rica com metadados estruturados para filtragem |
-| **Oficina Técnica** | VS Code | Edição de código, git, terminal e scripts |
-| **Mapa Mental & Conexões** | Obsidian | Navegação em rede via `[[WikiLinks]]` e grafo visual sem custos |
-| **Ambiente Experimental** | `uv` (Python 3.12+) | Execução isolada, ultrarrápida e sem poluição de dependências |
-| **Instrumentos de Coleta** | Firecrawl, MCPs, APIs | Raspagem de sites, extração de dados e monitoramento de concorrentes |
-| **Operadores & Pesquisadores** | Antigravity / Claude / IAs | Agentes encarregados de investigar, resumir e entregar **artefatos** |
-
----
-
-## 📁 Estrutura de Pastas
+## Arquitetura do Repositório
 
 ```text
 Startuzeiro/
-├── .gitignore                      # Proteção para .venv, .env, caches e datasets pesados
-├── pyproject.toml                  # Ambiente uv (zero dependências iniciais no core)
-├── README.md                       # Este guia de bordo
-│
-├── metodologia/                    # Regras do jogo e processos
-│   ├── funil-de-validacao.md       # Da ideia ao descarte ou negócio ativo
-│   ├── criterios-ice.md            # Matriz de priorização (Impacto, Confiança, Facilidade)
-│   └── templates/                  # Modelos prontos para copiar
-│       ├── template-oportunidade.md
-│       ├── template-pesquisa.md
-│       └── template-experimento.md
-│
-├── oportunidades/                  # Propostas e ideias catalogadas
-│   ├── afiliados/                  # Produtos, comissões, canais e ofertas
-│   ├── automacao/                  # n8n, WhatsApp, bots, fluxos B2B
-│   ├── ia-aplicada/                # Agentes, wrappers, automações cognitivas
-│   ├── saas-micro/                 # Micro-produtos com receita recorrente
-│   └── servicos-digitais/          # Prestação de serviço pontual ou consultoria
-│
-├── pesquisas/                      # Dossiês profundos de mercado
-│   ├── concorrentes/               # Quem já fatura e onde está errando
-│   ├── ferramentas/                # Análise técnica e de custos de ferramentas
-│   └── mercado/                    # Tamanho de nicho, demanda e público
-│
-├── experimentos/                   # Testes no mundo real (outreach, tráfego, landing page)
-│
-├── knowledge/                      # Base de conhecimento e Zettelkasten (Obsidian)
-│   ├── conceitos/                  # Termos, teses e modelos mentais
-│   ├── playbooks/                  # Manuais passo a passo reutilizáveis
-│   └── ferramentas/                # Notas atômicas sobre ferramentas ([[Firecrawl]], [[n8n]])
-│
-├── scripts/                        # Utilitários de pesquisa e automação
-│   └── firecrawl/                  # Scripts para coleta e raspagem de sites
-│
-├── datasets/                       # Dados brutos coletados e planilhas
-│   ├── raw/                        # Coletas brutas (ignorado no git)
-│   └── processed/                  # Amostras consolidadas
-│
-└── archive/                        # O "cemitério de hipóteses" com motivo do descarte
+├── AGENTS.md                        # Regras constitucionais enxutas (multi-país, custo zero, isolamento)
+├── pyproject.toml                   # Mantido vazio (scripts usam PEP 723 via uv)
+├── .env.example                     # APENAS placeholders (segredos ficam no GCP Secret Manager)
+├── .agents/
+│   ├── hooks.json                   # PreToolUse guard_secrets.py (bloqueia vazamentos)
+│   ├── rules/                       # 4 regras modulares (youtube_ingest, ingestion, opportunities, research)
+│   ├── agents/                      # startuzeiro-chief + 5 subagentes especializados
+│   └── skills/                      # scrapling (oficial) + radar, dossie, criticar, experimento, ingerir, yt
+├── dashboards/                      # 4 Obsidian Bases nativos (.base — zero servidor web!)
+│   ├── Lakehouse-Recursos.base      # Catálogo universal estilo Zotero por resource_type
+│   ├── Pipeline-Oportunidades.base  # Kanban + Ranking ICE (I × C × E) internacional
+│   ├── Radar-Pesquisas.base         # Dossiês competitivos e de mercado
+│   └── Tracker-Experimentos.base    # Testes falseáveis isolados (≤7 dias)
+├── oportunidades/                   # Fichas OPP-XXX isoladas por nicho/categoria
+├── pesquisas/                       # Dossiês PESQ-XXX (concorrentes, mercado, ferramentas)
+├── experimentos/                    # Pastas isoladas EXP-XXX/
+├── knowledge/                       # conceitos/, playbooks/, ferramentas/, recursos/ (GitHub, HF, livros, artigos)
+├── yt_base/                         # README.md + yt_lake/ (motor 100% grátis p/ qualquer duração)
+├── datasets/                        # raw/, processed/, docs/ (PDF/EPUB -> MD via PyMuPDF4LLM), lakehouse.duckdb
+├── metodologia/                     # Critérios ICE únicos, funil, arquitetura Lakehouse/RAG e templates
+├── scripts/                         # setup/ (sync_secrets.py, setup_machine.ps1), hooks/, utilitarios/
+├── docs/                            # Guias de setup multi-máquina
+└── archive/                         # Cemitério de hipóteses e ferramentas fora de escopo
 ```
 
 ---
 
-## 🚀 Como Usar no Dia a Dia
+## Comandos do Dia a Dia (Antigravity)
 
-### 1. Teve uma nova ideia?
+| Comando | O que faz |
+| :--- | :--- |
+| `/ <link_youtube>` ou `/yt <link>` | Transcreve grátis (qualquer duração, com capítulos/seções), resume sem patrocínio e indexa no Lakehouse |
+| `/ingerir <arquivo_ou_url>` | PDF/EPUB via **PyMuPDF4LLM**, Office via MarkItDown, sites via **Scrapling**/**Keenable**, repos GitHub/HF/artigos |
+| `/radar <nicho / país>` | Descoberta paralela isolada de oportunidades (`OPP-XXX`) multi-país/multi-moeda |
+| `/dossie <alvo>` | Dossiê competitivo/mercado verificável em `pesquisas/` |
+| `/criticar <OPP-XXX>` | Auditoria adversarial em contexto limpo ("Goldfish") via `devils-advocate` |
+| `/experimento <OPP-XXX>` | Cria pasta isolada `experimentos/EXP-XXX/` com teste falseável ≤7 dias |
 
-1. Copie o arquivo `metodologia/templates/template-oportunidade.md`.
-2. Salve em `oportunidades/<categoria>/OPP-XXX-nome-da-ideia.md`.
-3. Preencha o resumo e estime o [[criterios-ice|Score ICE]].
+---
 
-### 2. Pedindo para um Agente de IA pesquisar
+## Stack de Coleta & Lakehouse (Custo Zero)
 
-Não deixe a conversa morrer no chat. Exija artefatos comitáveis:
-> *"Pesquise 5 concorrentes da ferramenta X no Brasil. Verifique preços e pontos fracos usando Firecrawl e salve o resultado em `pesquisas/concorrentes/PESQ-001-concorrentes-X.md` usando nosso template."*
+1. **Scrapling MCP** (`scrapling[all]` local + stealth/adaptive) — primário.
+2. **Keenable MCP** (busca web e Markdown limpo, sem API key).
+3. **Bright Data MCP** (5.000 requisições grátis/mês para SERPs internacionais e páginas protegidas).
+4. **Chrome DevTools MCP** (Ad Libraries e apps SPA interativos).
+5. **PyMuPDF4LLM** (`scripts/utilitarios/doc_to_markdown.py`) — PDFs, EPUBs, MOBI, XPS, FB2, CBZ.
+6. **YouTube Grátis** (`scripts/utilitarios/yt_transcribe_and_catalog.py`) — `youtube-transcript-api` + `yt-dlp` + `oEmbed`.
+7. **DuckDB Lakehouse + Hybrid Graph-RAG** (`scripts/utilitarios/lakehouse_index.py`) — BM25 em `resources` e `chunks` + grafo NetworkX de wikilinks e tópicos.
+8. **Google Cloud Secret Manager** (`scripts/setup/sync_secrets.py`, projeto `startuzeiro-lab`) — sincroniza `.env` entre desktop e laptop sem vazar chaves no Git.
 
-### 3. Rodando scripts com `uv`
+---
 
-O `uv` executa scripts Python autocontidos com dependências automáticas (PEP 723):
+## Scripts Principais
 
-```bash
-# Rodar o script de exemplo de scraping:
-uv run scripts/firecrawl/exemplo_scraping.py
+```powershell
+# Buscar no Lakehouse (BM25 + grafo 1 salto)
+uv run scripts/utilitarios/lakehouse_index.py search "agent" --hops 1
 
-# Ou rodar qualquer biblioteca sob demanda sem instalar no sistema:
-uv run --with requests,beautifulsoup4 python -c "import requests; print('OK')"
+# Buscar trechos dentro de vídeos longos / livros PDF/EPUB
+uv run scripts/utilitarios/lakehouse_index.py search "pricing" --chunks --top 5
+
+# Reconstruir índice DuckDB
+uv run scripts/utilitarios/lakehouse_index.py build
+
+# Converter PDF/EPUB para Markdown (PyMuPDF4LLM)
+uv run scripts/utilitarios/doc_to_markdown.py "caminho/livro.epub" --type book
+
+# SQL rápido em CSV/JSON/Parquet ou no Lakehouse
+uv run scripts/utilitarios/duckdb_query.py "SELECT resource_type, count(*) FROM resources GROUP BY 1" -d datasets/lakehouse.duckdb --format markdown
+
+# Gerenciar segredos (GCP Secret Manager: startuzeiro-lab)
+uv run scripts/setup/sync_secrets.py status
+uv run scripts/setup/sync_secrets.py pull
 ```
 
-### 4. Abrindo no Obsidian
-
-1. Abra o Obsidian.
-2. Selecione **"Open folder as vault"**.
-3. Aponte para esta pasta `Startuzeiro/`.
-4. Pronto! Use o Grafo (`Ctrl + G`) e navegue pelas conexões `[[OPP-001]]`, `[[firecrawl]]`, etc.
+Veja também: [`docs/setup-laptop.md`](./docs/setup-laptop.md) e [`metodologia/arquitetura-lakehouse-rag.md`](./metodologia/arquitetura-lakehouse-rag.md).

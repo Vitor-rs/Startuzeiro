@@ -1,10 +1,16 @@
 ---
 id: FER-022
-nome: "PersonaLive"
-categoria: "video-conteudo"
-tipo: "open-source"
-url: "https://github.com/GVCLab/PersonaLive"
-tags: [ferramenta, video-conteudo, open-source]
+nome: PersonaLive
+categoria: video-conteudo
+tipo: open-source
+url: https://github.com/GVCLab/PersonaLive
+tags:
+- ferramenta
+- video-conteudo
+- open-source
+resource_type: tool
+title: PersonaLive
+status: avaliar
 ---
 
 # PersonaLive
@@ -24,5 +30,5 @@ Transmissões ao vivo 24/7 com avatares de IA promovendo produtos físicos como 
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

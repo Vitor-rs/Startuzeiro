@@ -1,10 +1,16 @@
 ---
 id: FER-026
-nome: "Pikzels"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://pikzels.com/"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: Pikzels
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://pikzels.com/
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: Pikzels
+status: avaliar
 ---
 
 # Pikzels
@@ -24,5 +30,5 @@ Aumento imediato do tráfego orgânico de vídeos próprios através de testes A
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

@@ -1,10 +1,16 @@
 ---
 id: FER-004
-nome: "Netryx Astra V2"
-categoria: "osint-investigacao"
-tipo: "open-source"
-url: "https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool"
-tags: [ferramenta, osint-investigacao, open-source]
+nome: Netryx Astra V2
+categoria: osint-investigacao
+tipo: open-source
+url: https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool
+tags:
+- ferramenta
+- osint-investigacao
+- open-source
+resource_type: tool
+title: Netryx Astra V2
+status: avaliar
 ---
 
 # Netryx Astra V2
@@ -24,5 +30,5 @@ Geointeligência, auditoria de veracidade de locais em criativos de concorrentes
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

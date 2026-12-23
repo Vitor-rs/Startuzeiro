@@ -1,10 +1,16 @@
 ---
 id: FER-039
-nome: "Pitch"
-categoria: "apresentacoes-pitch"
-tipo: "saas-freemium"
-url: "https://pitch.com/"
-tags: [ferramenta, apresentacoes-pitch, saas-freemium]
+nome: Pitch
+categoria: apresentacoes-pitch
+tipo: saas-freemium
+url: https://pitch.com/
+tags:
+- ferramenta
+- apresentacoes-pitch
+- saas-freemium
+resource_type: tool
+title: Pitch
+status: avaliar
 ---
 
 # Pitch
@@ -24,5 +30,5 @@ Montagem de propostas de serviço e pitch decks de alto valor para captação de
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

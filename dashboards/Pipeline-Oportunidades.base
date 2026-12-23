@@ -1,0 +1,70 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("oportunidades")'
+    - 'file.name != "README.md"'
+
+formulas:
+  ice_calc: 'if(ice_i && ice_c && ice_e, ice_i * ice_c * ice_e, ice_score)'
+
+properties:
+  note.id:
+    displayName: "ID"
+  note.title:
+    displayName: "Oportunidade"
+  note.niche:
+    displayName: "Nicho"
+  note.status:
+    displayName: "Status"
+  note.target_markets:
+    displayName: "Mercados"
+  note.currency:
+    displayName: "Moeda"
+  note.target_monthly_rev_brl:
+    displayName: "Meta Mensal (BRL eq.)"
+  note.payment_rail:
+    displayName: "Recebimento"
+  note.ice_score:
+    displayName: "ICE"
+  formula.ice_calc:
+    displayName: "ICE Calc"
+
+views:
+  - type: kanban
+    name: "Kanban por Status"
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - descoberta
+      - pesquisando
+      - critica
+      - validando
+      - executando
+      - arquivada
+    order:
+      - id
+      - file.name
+      - niche
+      - target_markets
+      - currency
+      - formula.ice_calc
+
+  - type: table
+    name: "Ranking ICE Internacional"
+    sort:
+      - property: ice_score
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - id
+      - file.name
+      - niche
+      - status
+      - target_markets
+      - currency
+      - target_monthly_rev_brl
+      - payment_rail
+      - ice_score
+      - formula.ice_calc

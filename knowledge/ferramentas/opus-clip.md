@@ -1,10 +1,16 @@
 ---
 id: FER-054
-nome: "OpusClip"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://www.opus.pro/pt-br"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: OpusClip
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://www.opus.pro/pt-br
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: OpusClip
+status: avaliar
 ---
 
 # OpusClip
@@ -24,5 +30,5 @@ Operação de escala em canais de cortes para YouTube Shorts e TikTok monetizado
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

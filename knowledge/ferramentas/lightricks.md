@@ -1,10 +1,16 @@
 ---
 id: FER-032
-nome: "Lightricks"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://www.lightricks.com/"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: Lightricks
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://www.lightricks.com/
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: Lightricks
+status: avaliar
 ---
 
 # Lightricks
@@ -24,5 +30,5 @@ Benchmarking de recursos de edição visual móvel e geração rápida de ativos
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

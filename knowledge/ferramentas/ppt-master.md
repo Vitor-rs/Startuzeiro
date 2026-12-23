@@ -1,10 +1,16 @@
 ---
 id: FER-016
-nome: "PPT Master"
-categoria: "apresentacoes-pitch"
-tipo: "open-source"
-url: "https://github.com/hugohe3/ppt-master"
-tags: [ferramenta, apresentacoes-pitch, open-source]
+nome: PPT Master
+categoria: apresentacoes-pitch
+tipo: open-source
+url: https://github.com/hugohe3/ppt-master
+tags:
+- ferramenta
+- apresentacoes-pitch
+- open-source
+resource_type: tool
+title: PPT Master
+status: avaliar
 ---
 
 # PPT Master
@@ -24,5 +30,5 @@ Geração automatizada de relatórios comerciais e propostas de vendas para clie
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

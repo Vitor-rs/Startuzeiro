@@ -1,10 +1,16 @@
 ---
 id: FER-045
-nome: "Coverr"
-categoria: "video-conteudo"
-tipo: "banco-de-assets"
-url: "https://coverr.co/pt"
-tags: [ferramenta, video-conteudo, banco-de-assets]
+nome: Coverr
+categoria: video-conteudo
+tipo: banco-de-assets
+url: https://coverr.co/pt
+tags:
+- ferramenta
+- video-conteudo
+- banco-de-assets
+resource_type: tool
+title: Coverr
+status: avaliar
 ---
 
 # Coverr
@@ -24,5 +30,5 @@ Fundos em vídeo de altíssima qualidade para páginas de captura, VSLs e anúnc
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

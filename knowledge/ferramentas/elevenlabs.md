@@ -1,10 +1,16 @@
 ---
 id: FER-027
-nome: "ElevenLabs"
-categoria: "audio-voz"
-tipo: "saas-freemium"
-url: "https://elevenlabs.io/"
-tags: [ferramenta, audio-voz, saas-freemium]
+nome: ElevenLabs
+categoria: audio-voz
+tipo: saas-freemium
+url: https://elevenlabs.io/
+tags:
+- ferramenta
+- audio-voz
+- saas-freemium
+resource_type: tool
+title: ElevenLabs
+status: avaliar
 ---
 
 # ElevenLabs
@@ -24,5 +30,5 @@ Narração profissional de vídeos de vendas (VSLs), audiobooks e agentes de ate
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

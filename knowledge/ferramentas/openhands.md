@@ -1,10 +1,16 @@
 ---
 id: FER-021
-nome: "OpenHands"
-categoria: "agentes-ia"
-tipo: "open-source"
-url: "https://github.com/OpenHands/openhands"
-tags: [ferramenta, agentes-ia, open-source]
+nome: OpenHands
+categoria: agentes-ia
+tipo: open-source
+url: https://github.com/OpenHands/openhands
+tags:
+- ferramenta
+- agentes-ia
+- open-source
+resource_type: tool
+title: OpenHands
+status: avaliar
 ---
 
 # OpenHands
@@ -24,5 +30,5 @@ Criação acelerada de protótipos de produtos e validação técnica de ferrame
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

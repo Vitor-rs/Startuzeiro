@@ -1,10 +1,16 @@
 ---
 id: FER-049
-nome: "Impeccable"
-categoria: "design-assets"
-tipo: "open-source"
-url: "https://github.com/pbakaus/impeccable"
-tags: [ferramenta, design-assets, open-source]
+nome: Impeccable
+categoria: design-assets
+tipo: open-source
+url: https://github.com/pbakaus/impeccable
+tags:
+- ferramenta
+- design-assets
+- open-source
+resource_type: tool
+title: Impeccable
+status: avaliar
 ---
 
 # Impeccable
@@ -24,5 +30,5 @@ Instruções de UI/UX para que agentes de desenvolvimento construam interfaces m
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

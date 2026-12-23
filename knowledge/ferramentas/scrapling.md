@@ -1,28 +1,34 @@
 ---
 id: FER-017
-nome: "Scrapling"
-categoria: "scraping-automacao"
-tipo: "open-source"
-url: "https://github.com/d4vinci/Scrapling"
-tags: [ferramenta, scraping-automacao, open-source]
+resource_type: tool
+nome: Scrapling
+title: Scrapling
+slug: scrapling
+categoria: scraping-automacao
+tipo: open-source
+status: ativo
+url: https://github.com/D4Vinci/Scrapling
+topics:
+- scraping
+- mcp
+- stealth
+- automacao
+tags:
+- ferramenta
+- scraping-automacao
+- open-source
+- core-stack
 ---
 
 # Scrapling
 
-## 📌 O que é
-Framework adaptativo e ultrarrápido de Web Scraping em Python capaz de lidar desde requisições simples a crawls complexos com bypass.
+## O que é
+Framework Python adaptativo de web scraping com `Fetcher`, `DynamicFetcher` (Playwright), `StealthyFetcher` (Patchright/Camoufox bypass), saída em Markdown e servidor **MCP nativo (`scrapling-mcp`)**.
 
-- **🔗 URL Oficial:** [https://github.com/d4vinci/Scrapling](https://github.com/d4vinci/Scrapling)
-- **📂 Categoria:** `scraping-automacao`
-- **⚙️ Tipo:** `open-source`
+- **URL:** [https://github.com/D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling)
+- **Status no Startuzeiro:** **Scraper principal (`$0`, local, `scrapling[all]`)**
+- **Skill oficial:** `.agents/skills/scrapling/SKILL.md`
 
----
-
-## 💡 Aplicação no Startuzeiro
-Coleta massiva de preços, catálogos e inteligência de concorrentes para municiar o laboratório Startuzeiro.
-
----
-
-## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
-- [[metodologia/templates/template-pesquisa|Template de Pesquisa]]
+## Conexões
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
+- [[metodologia/arquitetura-lakehouse-rag|Arquitetura Lakehouse & RAG]]

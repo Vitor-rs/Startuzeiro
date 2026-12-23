@@ -1,10 +1,16 @@
 ---
 id: FER-052
-nome: "Awesome System Design"
-categoria: "engenharia-estudo"
-tipo: "open-source"
-url: "https://github.com/madd86/awesome-system-design"
-tags: [ferramenta, engenharia-estudo, open-source]
+nome: Awesome System Design
+categoria: engenharia-estudo
+tipo: open-source
+url: https://github.com/madd86/awesome-system-design
+tags:
+- ferramenta
+- engenharia-estudo
+- open-source
+resource_type: tool
+title: Awesome System Design
+status: avaliar
 ---
 
 # Awesome System Design
@@ -24,5 +30,5 @@ Guia de consulta para desenhar arquiteturas robustas para SaaS e aplicações co
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

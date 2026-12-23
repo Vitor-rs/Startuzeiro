@@ -1,12 +1,26 @@
 ---
-video_id: "XIhc7_Ptrpk"
-titulo_original: "If I Wanted to Make My First $100K in 12 months, I’d Do This"
-canal: "Ali Abdaal"
-data_publicacao: "Apr 9, 2026"
-visualizacoes: "499,986 views"
-url_original: "https://www.youtube.com/watch?v=XIhc7_Ptrpk"
-data_transcricao: "2026-09-22 01:47:36"
-tags: [youtube, transcricao, yt_lake]
+id: YT-XIhc7_Ptrpk
+video_id: XIhc7_Ptrpk
+resource_type: video
+title: If I Wanted to Make My First $100K in 12 months, I’d Do This
+channel: Ali Abdaal
+publish_date: Apr 9, 2026
+duration_min: '-'
+word_count: 10685
+chapters_count: 0
+views: 499,986 views
+url: https://www.youtube.com/watch?v=XIhc7_Ptrpk
+summary: '[0.08s] In this video, we''re going to go over [1.439s] the five-step process
+  that you can [3.28s] follow to build a $100,000 a year [5.92s] lifestyle business
+  in under 12 months [7.52s] and which you can work through...'
+topics: []
+status: raw
+created_at: '2026-09-22 01:47:36'
+engine: youtube-transcript-api + yt-dlp (free)
+tags:
+- youtube
+- transcricao
+- yt_lake
 ---
 
 # If I Wanted to Make My First $100K in 12 months, I’d Do This
@@ -20,7 +34,7 @@ tags: [youtube, transcricao, yt_lake]
 
 ## 📌 Assunto Resumido
 
-🚀 Lifestyle Business Academy: Our MBA alternative to build a 6-figure online business → <https://lifestylebusiness.com/academy>...
+[0.08s] In this video, we're going to go over [1.439s] the five-step process that you can [3.28s] follow to build a $100,000 a year [5.92s] lifestyle business in under 12 months [7.52s] and which you can work through...
 
 ---
 

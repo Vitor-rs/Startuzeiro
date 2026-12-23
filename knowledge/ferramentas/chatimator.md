@@ -1,10 +1,16 @@
 ---
 id: FER-028
-nome: "Chatimator"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://chatimator.com/"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: Chatimator
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://chatimator.com/
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: Chatimator
+status: avaliar
 ---
 
 # Chatimator
@@ -24,5 +30,5 @@ Produção em massa de criativos de tráfego pago com forte poder de retenção 
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

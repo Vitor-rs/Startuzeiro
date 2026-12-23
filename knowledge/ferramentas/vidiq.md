@@ -1,10 +1,16 @@
 ---
 id: FER-024
-nome: "vidIQ"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://vidiq.com/pt/"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: vidIQ
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://vidiq.com/pt/
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: vidIQ
+status: avaliar
 ---
 
 # vidIQ
@@ -24,5 +30,5 @@ Otimização orgânica de títulos e tags para ranquear vídeos no topo da busca
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

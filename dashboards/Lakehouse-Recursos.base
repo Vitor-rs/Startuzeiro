@@ -1,0 +1,92 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'file.inFolder("knowledge")'
+        - 'file.inFolder("yt_base/yt_lake")'
+        - 'file.inFolder("datasets/docs")'
+        - 'file.inFolder("pesquisas")'
+    - 'file.name != "README.md"'
+
+properties:
+  note.resource_type:
+    displayName: "Tipo"
+  note.title:
+    displayName: "Título"
+  note.status:
+    displayName: "Status"
+  note.categoria:
+    displayName: "Categoria"
+  note.topics:
+    displayName: "Tópicos"
+  note.word_count:
+    displayName: "Palavras"
+  note.url:
+    displayName: "URL"
+  note.created_at:
+    displayName: "Criado em"
+
+views:
+  - type: table
+    name: "Todos os Recursos"
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - resource_type
+      - title
+      - status
+      - categoria
+      - topics
+      - word_count
+      - url
+
+  - type: table
+    name: "Por Tipo de Recurso"
+    groupBy:
+      property: resource_type
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - status
+      - topics
+      - word_count
+
+  - type: table
+    name: "Vídeos e Documentos"
+    filters:
+      or:
+        - 'resource_type == "video"'
+        - 'resource_type == "book"'
+        - 'resource_type == "paper"'
+        - 'resource_type == "document"'
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - resource_type
+      - title
+      - word_count
+      - status
+      - url
+
+  - type: table
+    name: "Ferramentas, GitHub e HF"
+    filters:
+      or:
+        - 'resource_type == "tool"'
+        - 'resource_type == "github_repo"'
+        - 'resource_type == "hf_resource"'
+        - 'resource_type == "website"'
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - resource_type
+      - categoria
+      - status
+      - url

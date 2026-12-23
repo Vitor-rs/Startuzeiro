@@ -1,10 +1,16 @@
 ---
 id: FER-002
-nome: "Upscale.media"
-categoria: "design-assets"
-tipo: "saas-freemium"
-url: "https://www.upscale.media/pt"
-tags: [ferramenta, design-assets, saas-freemium]
+nome: Upscale.media
+categoria: design-assets
+tipo: saas-freemium
+url: https://www.upscale.media/pt
+tags:
+- ferramenta
+- design-assets
+- saas-freemium
+resource_type: tool
+title: Upscale.media
+status: avaliar
 ---
 
 # Upscale.media
@@ -24,5 +30,5 @@ Restauração de criativos de baixa qualidade e fotos de produtos para anúncios
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

@@ -1,10 +1,16 @@
 ---
 id: FER-025
-nome: "VidRush"
-categoria: "video-conteudo"
-tipo: "saas-freemium"
-url: "https://vidrush.ai/"
-tags: [ferramenta, video-conteudo, saas-freemium]
+nome: VidRush
+categoria: video-conteudo
+tipo: saas-freemium
+url: https://vidrush.ai/
+tags:
+- ferramenta
+- video-conteudo
+- saas-freemium
+resource_type: tool
+title: VidRush
+status: avaliar
 ---
 
 # VidRush
@@ -24,5 +30,5 @@ Escalação de canais dark de documentários, finanças e curiosidades sem neces
 ---
 
 ## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
+- [[knowledge/ferramentas/README|Índice de Ferramentas]]
 - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]

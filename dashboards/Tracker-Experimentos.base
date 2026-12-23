@@ -1,0 +1,36 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("experimentos")'
+
+properties:
+  note.id:
+    displayName: "ID"
+  note.opportunity_id:
+    displayName: "Oportunidade"
+  note.status:
+    displayName: "Status"
+  note.budget_max:
+    displayName: "Orçamento Máx."
+  note.currency:
+    displayName: "Moeda"
+  note.result:
+    displayName: "Resultado"
+  note.created_at:
+    displayName: "Início"
+
+views:
+  - type: table
+    name: "Experimentos Isolados"
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - id
+      - file.name
+      - opportunity_id
+      - status
+      - budget_max
+      - currency
+      - result
+      - created_at
