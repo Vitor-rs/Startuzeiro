@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 import unicodedata
 from datetime import datetime
@@ -100,6 +101,7 @@ def main() -> None:
         help="Classificação resource_type no Lakehouse (padrão: inferido pela extensão)",
     )
     parser.add_argument("--topics", default="", help="Lista de tópicos separados por vírgula")
+    parser.add_argument("--index", action="store_true", help="Reconstrói datasets/lakehouse.duckdb após converter")
     args = parser.parse_args()
 
     input_path = Path(args.input_file)
@@ -134,6 +136,7 @@ def main() -> None:
     slug = normalize_slug(input_path.name)
     title = sanitize_title(input_path.name)
     word_count = len(content.split())
+    needs_ocr = bool(ext == ".pdf" and page_count > 0 and (word_count / page_count) < 25)
     file_size_kb = round(input_path.stat().st_size / 1024, 2)
     topics = [t.strip() for t in args.topics.split(",") if t.strip()]
     resource_type = infer_resource_type(ext, args.resource_type)
@@ -149,6 +152,7 @@ def main() -> None:
         "word_count": word_count,
         "size_kb": file_size_kb,
         "engine": selected_engine,
+        "needs_ocr": needs_ocr,
         "topics": topics,
         "status": "raw",
         "created_at": now_iso,
@@ -164,6 +168,15 @@ def main() -> None:
 
     print(f"[OK] Convertido via {selected_engine}: {input_path.name} -> {out_path}")
     print(f"     tipo={resource_type} | paginas={page_count} | palavras={word_count}")
+    if needs_ocr:
+        print(
+            "[AVISO] PDF aparenta ser escaneado (<25 palavras/pág); recomenda-se OCR "
+            "(FER-018 PaddleOCR ou visão multimodal).",
+            file=sys.stderr,
+        )
+    if args.index:
+        idx_script = REPO_ROOT / "scripts" / "utilitarios" / "lakehouse_index.py"
+        subprocess.run(["uv", "run", str(idx_script), "build"], cwd=str(REPO_ROOT))
 
 
 if __name__ == "__main__":

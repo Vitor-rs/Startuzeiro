@@ -1,31 +1,26 @@
 filters:
   and:
-    - 'file.ext == "md"'
-    - 'file.inFolder("pesquisas")'
-    - 'file.name != "README.md"'
-
+    - file.ext == "md"
+    - file.inFolder("pesquisas")
+    - file.name != "README.md"
 properties:
   note.id:
-    displayName: "ID"
+    displayName: ID
   note.title:
-    displayName: "Título"
+    displayName: Título
   note.niche:
-    displayName: "Nicho"
+    displayName: Nicho
   note.target_markets:
-    displayName: "Mercados"
+    displayName: Mercados
   note.currency:
-    displayName: "Moeda"
+    displayName: Moeda
   note.status:
-    displayName: "Status"
+    displayName: Status
   note.created_at:
-    displayName: "Data"
-
+    displayName: Data
 views:
   - type: table
-    name: "Dossiês de Pesquisa"
-    sort:
-      - property: file.mtime
-        direction: DESC
+    name: Dossiês de Pesquisa
     order:
       - id
       - file.name
@@ -35,3 +30,6 @@ views:
       - currency
       - status
       - created_at
+    sort:
+      - property: file.mtime
+        direction: DESC

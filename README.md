@@ -49,22 +49,39 @@ Startuzeiro/
 
 ---
 
-## Stack de Coleta & Lakehouse (Custo Zero)
+## Stack de Coleta & Inteligência em 4 Tiers (Custo-Zero Primeiro)
 
-1. **Scrapling MCP** (`scrapling[all]` local + stealth/adaptive) — primário.
-2. **Keenable MCP** (busca web e Markdown limpo, sem API key).
-3. **Bright Data MCP** (5.000 requisições grátis/mês para SERPs internacionais e páginas protegidas).
-4. **Chrome DevTools MCP** (Ad Libraries e apps SPA interativos).
-5. **PyMuPDF4LLM** (`scripts/utilitarios/doc_to_markdown.py`) — PDFs, EPUBs, MOBI, XPS, FB2, CBZ.
-6. **YouTube Grátis** (`scripts/utilitarios/yt_transcribe_and_catalog.py`) — `youtube-transcript-api` + `yt-dlp` + `oEmbed`.
-7. **DuckDB Lakehouse + Hybrid Graph-RAG** (`scripts/utilitarios/lakehouse_index.py`) — BM25 em `resources` e `chunks` + grafo NetworkX de wikilinks e tópicos.
-8. **Google Cloud Secret Manager** (`scripts/setup/sync_secrets.py`, projeto `startuzeiro-lab`) — sincroniza `.env` entre desktop e laptop sem vazar chaves no Git.
+- **Tier 0 — Local & APIs Públicas (`$0`):**
+  1. **Multi-Crawler Adaptativo** (`scripts/utilitarios/ingest_router.py`) — classifica alvo (`light`/`standard`/`deep`), usa APIs grátis (Wikipedia, GitHub, HF, Reddit), cascata HTTP → Scrapling `get` → `fetch`, delega PDF/EPUB/YouTube/Instagram e acopla `site_company_intel.py`.
+  2. **Raio-X 360° de Sites/Empresas** (`scripts/utilitarios/site_company_intel.py`) — RDAP, Cloudflare DoH DNS (MX/SPF/DMARC/TXT), `crt.sh`, tech stack/pagamentos/analytics, Shopify `/products.json`, `robots`/`sitemap`/`llms.txt`, Wayback CDX, BrasilAPI (CNPJ+QSA), GLEIF, SEC EDGAR e GitHub API.
+  3. **Monitor de Mudanças Local** (`scripts/utilitarios/site_watch.py`) — diffs em `ferramentas/watchlist.yaml` sem Docker (substituto enxuto ao `FER-014` Changedetection.io).
+  4. **PyMuPDF4LLM** (`scripts/utilitarios/doc_to_markdown.py`) — PDFs (com detecção `needs_ocr`), EPUBs, MOBI, XPS, FB2, CBZ + MarkItDown (Office).
+  5. **YouTube Grátis** (`scripts/utilitarios/yt_transcribe_and_catalog.py`) — `youtube-transcript-api` + `yt-dlp` + `oEmbed`.
+- **Tier 1 — MCPs Gratuitos (`$0`):** **Scrapling MCP**, **Keenable MCP**, **VirusTotal MCP** e **Chrome DevTools MCP**.
+- **Tier 2 — Freemium / Opcionais:** **Apify MCP + `ig_ingest.py` + `apify_intel.py`** (US\$ 5/mês grátis: Instagram, `meta-ads`, `gmaps`, `trustpilot`, `g2`) + `--enrich-optional` (Hunter/Exa/Apollo).
+- **Tier 3 — Pagos em Fallback Estrito:** **Semrush MCP**, **Bigdata.com MCP** e **Bright Data MCP** (acionados apenas quando Tiers 0–2 não cobrirem o dado).
+- **Infraestrutura & Segurança:** **DuckDB Lakehouse + Hybrid Graph-RAG** (`scripts/utilitarios/lakehouse_index.py`) e **Google Cloud Secret Manager** (`scripts/setup/sync_secrets.py`, projeto `startuzeiro-lab`).
 
 ---
 
 ## Scripts Principais
 
 ```powershell
+# Multi-crawler adaptativo universal ($0)
+uv run scripts/utilitarios/ingest_router.py "https://en.wikipedia.org/wiki/DuckDB"
+uv run scripts/utilitarios/ingest_router.py "https://empresa.com" --profile deep --intel
+
+# Raio-X 360° de domínio/empresa ($0 + opcional --enrich-optional)
+uv run scripts/utilitarios/site_company_intel.py "https://stripe.com"
+
+# Monitor local de mudanças em URLs/preços (sem Docker)
+uv run scripts/utilitarios/site_watch.py add "https://exemplo.com/pricing" --name "Exemplo Pricing"
+uv run scripts/utilitarios/site_watch.py check --all --save-report
+
+# Inteligência Apify multi-Actor (valide custo antes com --dry-run)
+uv run scripts/utilitarios/apify_intel.py meta-ads "crm" --country US --limit 10 --dry-run
+uv run scripts/utilitarios/apify_intel.py trustpilot "stripe.com" --limit 20 --dry-run
+
 # Buscar no Lakehouse (BM25 + grafo 1 salto)
 uv run scripts/utilitarios/lakehouse_index.py search "agent" --hops 1
 

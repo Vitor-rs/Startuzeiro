@@ -8,12 +8,13 @@
 - O objetivo é estruturar **2 a 3 nichos consistentes** gerando equivalente a **R$ 5.000 a R$ 15.000+/mês** em qualquer país ou moeda (EUA, Europa, UK, LATAM, Brasil, Global — **sem viés exclusivo para USD**).
 - Toda oportunidade precisa declarar `target_markets`, `currency` e um trilho real de recebimento no Brasil (`payment_rail`: Paddle, Lemon Squeezy, Polar.sh, PartnerStack, Wise, Payoneer, Stripe, Pix, etc.).
 
-## 3. Escada de Coleta Custo-Zero
-Ao pesquisar ou extrair conteúdo web, siga sempre esta ordem:
-1. **Scrapling MCP** (`scrapling` local, `$0`, stealth/adaptive) — primário.
-2. **Keenable MCP** (`keenable`, `$0`, sem API key) — busca web e Markdown limpo.
-3. **Bright Data MCP** (`bright-data`, 5.000 grátis/mês) — SERPs internacionais e páginas protegidas.
-4. **Chrome DevTools MCP** — Ad Libraries, fluxos JS interativos e QA visual.
+## 3. Escada Completa de Coleta em 4 Tiers (Custo-Zero Primeiro + Pagos em Fallback Estrito)
+Ao pesquisar ou extrair conteúdo web/empresarial, siga sempre esta ordem:
+- **Tier 0 — Local & APIs Públicas (`$0`, zero key):** `scripts/utilitarios/ingest_router.py` (roteador adaptativo `light`/`standard`/`deep`), `site_company_intel.py` (RDAP, Cloudflare DoH DNS, `crt.sh`, tech stack/checkout, `robots`/`sitemap`/`llms.txt`, Wayback CDX, BrasilAPI CNPJ/QSA, GLEIF, SEC EDGAR, GitHub API), `site_watch.py` (diff local sem Docker), `yt_transcribe_and_catalog.py` (YouTube grátis) e `doc_to_markdown.py` (PyMuPDF4LLM + MarkItDown).
+- **Tier 1 — MCPs Gratuitos (`$0`):** **Scrapling MCP** (`scrapling` local, stealth/adaptive), **Keenable MCP** (`keenable`, Markdown limpo sem key), **VirusTotal MCP** (reputação de domínio/URL) e **Chrome DevTools MCP** (Ad Libraries, fluxos JS interativos e QA visual).
+- **Tier 2 — Freemium / Chaves Opcionais:** **Apify MCP + `ig_ingest.py` + `apify_intel.py`** (`apify`, US\$ 5/mês grátis sem cartão: Instagram, Meta Ad Library, Google Maps, Trustpilot, G2, Shopify App Store) e enriquecimento B2B opcional (`--enrich-optional`: Hunter, Exa, Apollo — somente se houver chave válida no `.env`).
+- **Tier 3 — Pagos em Fallback Estrito (SOMENTE se Tiers 0–2 não resolverem ou para dado proprietário):** **Semrush MCP** (`semrush_mcp` — tráfego/SEO/backlinks/gap), **Bigdata.com MCP** (`bigdata-com` — financials/filings/notícias/sentimento corporativo) e **Bright Data MCP** (`bright-data` — SERPs por país e páginas protegidas quando ativo).
+- **Política anti-bypass:** nunca burlar logins, age-gates, paywalls ou CAPTCHAs. Em caso de bloqueio, registrar `blocked_reason` e acionar apenas fallbacks públicos/sancionados.
 *(Firecrawl e TranscriptAPI foram removidos deste projeto.)*
 
 ## 4. Ingestão de Documentos e Lakehouse

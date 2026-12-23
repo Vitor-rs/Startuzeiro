@@ -1,6 +1,6 @@
 # Índice de Ferramentas Ativas — Startuzeiro v2
 
-**Total ativo:** 42 ferramentas (fonte única: [`ferramentas/catalogo.yaml`](../../ferramentas/catalogo.yaml)).
+**Total ativo:** 47 ferramentas (fonte única: [`ferramentas/catalogo.yaml`](../../ferramentas/catalogo.yaml)).
 **Arquivadas (fora de escopo):** 19 itens em [`archive/ferramentas-arquivadas/`](../../archive/ferramentas-arquivadas/README.md).
 
 | ID | Ferramenta | Categoria | Tipo | Status | URL |
@@ -10,6 +10,11 @@
 | `FER-059` | [[knowledge/ferramentas/bright-data\|Bright Data]] | `scraping-automacao` | `saas-freemium` | `ativo` | [Link](https://brightdata.com) |
 | `FER-060` | [[knowledge/ferramentas/pymupdf4llm\|PyMuPDF4LLM]] | `ingestao-documentos` | `open-source` | `ativo` | [Link](https://github.com/pymupdf/RAG) |
 | `FER-061` | [[knowledge/ferramentas/duckdb\|DuckDB]] | `dados-lakehouse` | `open-source` | `ativo` | [Link](https://duckdb.org) |
+| `FER-062` | [[knowledge/ferramentas/apify\|Apify]] | `scraping-automacao` | `saas-freemium` | `ativo` | [Link](https://apify.com) |
+| `FER-063` | [[knowledge/ferramentas/semrush\|Semrush MCP]] | `inteligencia-seo` | `saas-pago-fallback` | `ativo-fallback` | [Link](https://www.semrush.com) |
+| `FER-064` | [[knowledge/ferramentas/bigdata-com\|Bigdata.com MCP]] | `inteligencia-corporativa` | `saas-pago-fallback` | `ativo-fallback` | [Link](https://bigdata.com) |
+| `FER-065` | [[knowledge/ferramentas/virustotal\|VirusTotal MCP]] | `osint-investigacao` | `saas-freemium-mcp` | `ativo` | [Link](https://www.virustotal.com) |
+| `FER-066` | [[knowledge/ferramentas/startuzeiro-intel-suite\|Startuzeiro Multi-Crawler & Intel Suite]] | `scraping-automacao` | `local-pep723` | `ativo` | [Link](https://github.com/Vitor-rs/Startuzeiro) |
 | `FER-001` | [[knowledge/ferramentas/viralityai\|ViralityAI]] | `video-conteudo` | `saas-freemium` | `avaliar` | [Link](https://viralityai.net/) |
 | `FER-002` | [[knowledge/ferramentas/upscale-media\|Upscale.media]] | `design-assets` | `saas-freemium` | `avaliar` | [Link](https://www.upscale.media/pt) |
 | `FER-004` | [[knowledge/ferramentas/netryx-astra-v2\|Netryx Astra V2]] | `osint-investigacao` | `open-source` | `avaliar` | [Link](https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool) |

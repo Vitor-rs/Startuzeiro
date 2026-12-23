@@ -1,0 +1,93 @@
+---
+id: YT-KZpL-_VJtaM
+video_id: KZpL-_VJtaM
+resource_type: video
+title: My Indie Game Made $43,834. Here's Every Number.
+channel: Simon Grimm
+publish_date: Desconhecido
+duration_min: 15.3
+word_count: 3002
+chapters_count: 0
+views: Não informado
+url: https://www.youtube.com/watch?v=KZpL-_VJtaM
+summary: Teardown financeiro real do jogo indie Tiny Harvest (React Native + Expo)
+  no 1º ano — US$ 43.834 brutos viraram ~US$ 10k líquidos (~US$ 800/mês) após taxas
+  de loja, marketing, AWS Aurora (~30x mais caro após fim do In...
+topics:
+- indie-app
+- monetizacao
+- unit-economics
+- iap
+- react-native
+- app-store
+status: curado
+created_at: '2026-12-23 01:19:16'
+engine: youtube-transcript-api + yt-dlp (free)
+tags:
+- youtube
+- transcricao
+- yt_lake
+---
+
+# My Indie Game Made $43,834. Here's Every Number.
+
+- **Canal:** Simon Grimm
+- **Publicado em:** Desconhecido
+- **Duração:** 15.3 min (3002 palavras, 0 seções)
+- **Visualizações:** Não informado
+- **Link Original:** [https://www.youtube.com/watch?v=KZpL-_VJtaM](https://www.youtube.com/watch?v=KZpL-_VJtaM)
+
+---
+
+## 📌 Assunto Resumido
+
+Teardown financeiro real do jogo indie Tiny Harvest (React Native + Expo) no 1º ano — US$ 43.834 brutos viraram ~US$ 10k líquidos (~US$ 800/mês) após taxas de loja, marketing, AWS Aurora (~30x mais caro após fim do In...
+
+---
+
+## 🎙️ Transcrição Completa
+[00:00] O jogo faturou 43 mil dólares no primeiro ano, mas esse não foi o valor que recebi, pois houve taxas das lojas e impostos alemães, então no fim, provavelmente sobraram uns 10 mil. Mas a forma como esse dinheiro entrou também me surpreendeu, porque um pacote único de 200 dólares foi comprado 34 vezes. Então, aqui estão todos os números: o que entrou, o que saiu e o que realmente fez diferença. Se você ainda não viu neste canal, o jogo se chama Tiny Harvest. É um jogo de fazenda aconchegante. Comecei a desenvolvê-lo em 2025. A tecnologia utilizada é React Native e Expo. O jogo é totalmente gratuito para jogar. Não há anúncios neste jogo, apenas compras opcionais no aplicativo. Provavelmente durante os primeiros 6 meses, desenvolvi este jogo sozinho. Depois o Joe se juntou a mim, ajudando com a comunidade, e agora ele também me ajuda com todas as temporadas , conteúdos adicionados ao jogo,
+
+[00:46] correção de bugs e novas ideias. Quando o jogo foi lançado em dezembro de 2025, ele faturou cerca de 122 dólares no primeiro mês. Claro que não é muito dinheiro, mas naquele momento foi gigantesco para mim, pois significava que as pessoas realmente pagaram por algo que eu criei. E não era apenas uma ferramenta útil, como vemos em inúmeros vídeos por aí. Não, era de fato apenas um jogo. Então, de janeiro a maio, acho que cresceu mês a mês até uns 2 ou 3 mil dólares no final, o que, mais uma vez, para um jogo indie em apenas alguns meses, é insano.
+
+[01:19] Depois chegamos aos que provavelmente foram os melhores meses do ano, junho e julho, onde ultrapassamos 6 mil dólares de receita nesses meses. E eu pensei: " Uau, é isso". O céu é o limite. Isso só vai subir o tempo todo. Mas, aparentemente, essa não foi a trajetória deste jogo. Então, algo deve ter acontecido naqueles meses. Acho que a Apple provavelmente me destacou em alguma seção de navegação ou recomendações de jogos, e ganhamos uma tonelada de novos jogadores naquela época.
+
+[01:46] E, claro, novos jogadores significavam novos jogadores comprando passes de temporada, pacotes iniciais mega e todas essas coisas. Portanto, houve uma correlação direta entre novos jogadores e mais receita naqueles meses. Mas assim que esse destaque ou seja lá o que foi desapareceu em setembro, caímos para uns 3 mil, o que foi realmente muito difícil , porque o início do ano foi tão promissor e eu achei que a trajetória era só de subida. E então caímos de volta para algo como 20, 30 instalações no iOS, número em que estamos estagnados também, o que foi uma sensação muito, muito ruim.
+
+[02:17] Então, todo esse sobe e desce ao longo do ano em termos de números me deixou com a sensação de que quero focar no que posso controlar. E essa é provavelmente a melhor conclusão para você também. Você não pode planejar quando será destaque na Apple, mas pode garantir que estará pronto quando for destacado. O que significa ter eventos, ter temporadas no seu jogo. O jogo deve parecer vivo. Deve haver um mundo que respira. Fazemos uma nova temporada a cada mês. Temos eventos a cada dois meses, como uma Oktoberfest ou um evento de Natal. Essas são as coisas que fazem um jogo parecer vivo tanto para os jogadores que retornam quanto para os novos. E quando eles entram em um jogo que parece ótimo, é mais provável que gastem dinheiro. No total, tivemos cerca de 46 mil jogadores , sendo que três quartos vieram do iOS e um quarto do Android.
+
+[03:01] Então, de maio a agosto, tivemos cerca de 6 a 7 mil novos jogadores por mês. Até agora, isso caiu para cerca de 2 mil e quinhentos, o que também se reflete na receita. E, pelo que posso ver nos números, a maioria dos jogadores encontra o jogo organicamente. Claro, vocês veem os vídeos aqui e no meu X e as pessoas conferem o jogo, mas a maioria de vocês são desenvolvedores e não o público-alvo de um jogo de fazenda aconchegante. Então, os outros jogadores que realmente ficam no jogo vêm principalmente do tráfego orgânico, o que significa que eles navegam, procuram por um jogo de fazenda aconchegante ou qualquer tipo de RPG e nós aparecemos em algumas palavras-chave nessa área. E embora eu pensasse no início que provavelmente deveríamos abandonar o Android porque parecia muito ruim, agora o Android representa um quarto dos jogadores e também um quarto da receita . Então não posso dizer que o Android
+
+[03:48] não está gerando dinheiro. Definitivamente tenho que abandonar aquela suposição anterior. E, honestamente, em novembro, o Android trouxe mais jogadores do que o iOS pela primeira vez. O motivo disso foi que eu estava realizando um teste do Google Ads durante esse período, mas voltaremos a esses números mais tarde. Também tentei anúncios com criadores, o que significa que paguei a criadores do TikTok e YouTube para jogar o game e promovê-lo em seus vídeos. Gastei cerca de 1 mil nisso no total, talvez um pouco mais, mas, no geral, não funcionou muito bem.
+
+[04:18] O jogo talvez tenha conseguido algumas instalações com isso e o código foi usado algumas vezes. Mas o que você espera nessas divulgações de criadores é que uma delas realmente viralize e você consiga alguns milhares de instalações. Mas se você paga 400 dólares e consegue umas 10 instalações e talvez apenas uma pessoa compre algo, simplesmente não é uma boa matemática. Quando o jogo começou, eu adicionei apenas pequenas compras no aplicativo, só para ver se os jogadores queriam comprar algo. Mas rapidamente percebi que os jogadores na verdade compravam a opção mais cara. Então pensei: bem, vamos apenas fazer uma mais cara. Então adicionei um pacote de 25 dólares e os jogadores compraram. Depois adicionei um pacote de 50 dólares no final de janeiro e alguém realmente comprou algo no meu jogo por 50 dólares.
+
+[04:57] Então pensei: bem, talvez existam alguns jogadores que têm um grande orçamento para gastar. Vamos apenas dar a eles opções no jogo. Então, no final de janeiro, adicionei um pacote de apoiador de 100 dólares e depois, acho que em julho, um pacote de 200 dólares para patrocinadores que realmente querem me apoiar como desenvolvedor. E os números são realmente loucos. O pacote de 100 dólares foi vendido 62 vezes e acho que o pacote de 200 dólares um total de 34 vezes. Isso significa que temos um total de 96 compras nesses pacotes realmente caros e eles representam 30%de toda a receita do nosso jogo. Agora, existem duas maneiras de pensar sobre isso. Uma é: uau, nós realmente temos jogadores que amam o jogo.
+
+[05:40] Mas, por outro lado, estou pensando que não sei se essa é a melhor maneira de monetizar um jogo, porque dependemos de poucos jogadores. Mas eu preferiria ter uns 500 jogadores gastando quantias iguais no jogo, porque se um desses grandes jogadores que gastaram no jogo sair, teremos um grande problema de receita. Então, provavelmente não é surpresa que julho tenha sido nosso melhor mês, porque em julho o pacote de patrocinador de 200 dólares foi lançado e provavelmente fizemos a maioria das vendas naquele primeiro mês. Além disso , você ganha muitos diamantes com esses pacotes, mas também obtém algum tipo de reconhecimento público, porque se você comprar um desses pacotes, os outros membros nos seus grupos, você pode ter um grupo cooperativo, também se beneficiarão disso. Eles verão no chat que você comprou algo e eles ganharam algo também. E você também é listado em uma espécie de hall da fama no jogo,
+
+[06:29] indicando com que frequência você compra um desses pacotes de apoiador. No geral , acho que os jogadores não estão comprando esses pacotes específicos para progredir mais rápido no jogo, mas para apoiar os desenvolvedores e nos ajudar a manter o jogo funcionando e evoluindo. O que é, aliás, uma sensação incrível: saber que as pessoas estão dispostas a gastar tanto conosco e confiar tanto neste jogo. Mas vamos olhar também para a base da nossa pirâmide. Existe um pacote de US $ 4,99 que é a oferta inicial. Este tem o melhor custo-benefício do jogo. É a primeira coisa oferecida aos novos jogadores após alguns níveis. E se você fizer uma oferta pequena para eles, com certeza vão comprar. Acho que este item foi comprado cerca de 640 vezes ao longo do ano. No meio termo, temos o passe de temporada entre US $ 4,99 e US $ 9,90.
+
+[07:15] Temos uma nova temporada a cada mês. Existe um passe de temporada. As temporadas fazem os jogadores voltarem e quererem gastar todo mês, pois muitos têm um orçamento fixo para investir em jogos mensalmente. Então, se você puder oferecer algo assim , com certeza é uma escolha sólida também. Atualmente, também estamos testando uma assinatura, o nosso " Harvest Club", mas até agora ela representa apenas 3%da nossa receita total. No entanto, ainda acredito que há espaço para essa assinatura. Só não queremos depender inteiramente de receita recorrente mensal. A maioria dos jogos funciona mesmo com compras dentro do aplicativo. Então, qual é a lição deste capítulo? Eu recomendo que você tenha uma escada de produtos no seu aplicativo. Você deve ter algo bem pequeno, talvez até abaixo da oferta inicial, mas com certeza precisa dessa oferta inicial. E então você pode subir
+
+[08:04] gradualmente. Você também pode testar isso inicialmente no seu app para ver o que os jogadores ainda estão dispostos a comprar e, ao ver que alguém compra US $ 50, pode oferecer 75 ou 99 e experimentar. Portanto, você deve oferecer opções para orçamentos pequenos e grandes; e, especialmente para os grandes, não foque apenas em itens e valor no jogo, mas em reconhecimento. Vamos agora fazer um resumo rápido dos números. Fizemos cerca de 43 mil, esse é o valor bruto. As lojas ficam com cerca de 12 a 13 mil. Temos orçamentos de marketing em torno de 5 a 6 mil.
+
+[08:39] Temos os custos de servidor, que chegaram a cerca de 4 mil, e usamos diferentes ferramentas, como o Claude, que somaram cerca de 2 mil. Então, depois de tudo isso, sobram cerca de 18 ou 19 mil antes dos impostos de renda na Alemanha. Na minha posição, acho que estou em torno de 45%de imposto de renda, o que me deixa com uns 10 mil dos 43 mil iniciais, algo como 800 dólares por mês . É um ótimo projeto paralelo, mas aparentemente não é um salário legítimo . A boa notícia é que, de agora em diante, a Apple só retém 15%em vez de 30 %na minha conta. Agora estou no programa de pequenas empresas. Ah, uma dica rápida da minha parte. Tentei me inscrever nesse programa nos últimos anos. Nunca recebi uma resposta. Fiz de novo este ano e o Claude me disse para abrir um chamado de suporte mencionando isso e dizendo: ei, por que não estou
+
+[09:27] entrando? E cerca de 5 dias depois, ou talvez 3 dias depois, recebi uma resposta da Apple dizendo: ei, você agora está no programa de pequenas empresas. Então, uma pequena dica, vale a pena tentar. A pior parte deste ano foi provavelmente o fechamento do Instant DB no início do ano. Isso foi definitivamente uma das piores coisas, porque antes eu pagava uns 25 a 30 dólares para a Instant pela hospedagem. Tive então que migrar para a AWS, meus próprios servidores Aurora e, sim, eu provavelmente poderia tirar uma certificação AWS depois disso, mas o problema é que pago cerca de 30 vezes o que pagava antes.
+
+[10:00] Então, no mês passado, foram cerca de 800 dólares de custo com a AWS. Isso é simplesmente por causa do servidor que precisamos para todas as conexões em tempo real, banco de dados, backups, tráfego da web, tudo isso se soma. Uma coisa que posso definitivamente recomendar na AWS é configurar um alerta de custo e orçamentos. Então, desde o primeiro dia, eu tinha isso configurado . Sou notificado quando atinge um certo limite, e acho que economizei cerca de 140 dólares por mês porque aplicamos uma configuração de compressão em algum lugar. Portanto, a CLI da AWS é muito útil se você quiser otimizar seus custos . Isso é definitivamente algo que você deve ficar de olho. Nós também fazemos muita arte no jogo.
+
+[10:38] Inicialmente usamos muita arte gerada por IA, e esse processo estava nas configurações padrão, o que me custou muito dinheiro. Acho que cerca de 700 dólares no total. Depois de alguns meses, mudamos para configurações baixas, e isso ainda nos deu praticamente o mesmo resultado. Se você estiver gerando qualquer arte com IA, pense no que você quer. Certifique-se de estar usando as configurações certas para as ferramentas que está utilizando, pois geralmente você também pode economizar muito dinheiro com isso. Então, há muitas coisas que se acumulam no final e que você também deve, uh, colocar na sua planilha. E, finalmente, nós não cobramos por hora, então o Joe está me ajudando. Eu faço grande parte disso, e nós não verificamos quanto seria nossa hora, mas provavelmente seria muito, muito ruim. Então, uma lição que posso te dar aqui é que o custo geralmente cresce por jogador, porque você tem infraestrutura, mas a receita nem sempre
+
+[11:26] cresce por jogador. Portanto, você deve realmente ter certeza de entender quanto um jogador está te custando para que possa aplicar isso ao seu modelo e ajustar as compras no aplicativo ou o que quer que você ofereça em seu jogo ou app. Agora, um resumo rápido do que é bom e do que é ruim. O lado bom é que, em comparação com outros jogadores e jogos, estamos no top 10 nos relatórios da RevenueCat. Então, a monetização do nosso jogo está claramente funcionando como pretendido. O Google Ads para Android funcionou muito bem. Fizemos esse teste curto por cerca de 11 dias, e o custo ficou em 43 centavos por instalação no Android, o que foi muito, muito barato. Mas você precisa verificar quais são as diferenças no valor do tempo de vida do cliente (LTV) entre iOS e Android. Mas ainda assim, os resultados parecem promissores inicialmente. Agora, o lado ruim: Apple Ads. Pagamos cerca de 4 mil em Apple Ads , e isso nos custou cerca de 130 por
+
+[12:15] instalação de jogador. Mas os jogadores trazem apenas 95 centavos, então pagamos muito dinheiro por basicamente nada aqui . Isso é totalmente culpa minha. No começo, eu estava experimentando muito com anúncios da Apple e simplesmente não consegui fazer funcionar em termos de números ainda. Também temos uma taxa de reembolso de cerca de 2%, e não tenho certeza do porquê disso. Tivemos alguns jogadores durante o ano que cancelaram ou pediram reembolso de umas 20 transações de uma vez, então acho que pode ter sido só por causa deles, já que não vejo isso durante um mês normal. E algo que provavelmente é crítico é que os EUA são nosso mercado mais forte, porque recebemos 64%da receita vinda do mercado dos Estados Unidos. Não sei realmente se isso é bom ou ruim. Só me passa uma sensação estranha quando algo é tão concentrado, e eu preferiria que fosse mais espalhado pela Europa, Canadá
+
+[13:04] , Austrália e outros países. Lição para você: só gaste dinheiro com anúncios se você realmente souber o valor do tempo de vida do seu cliente e puder garantir que o gasto com anúncios seja menor do que o que você ganha com um cliente, caso contrário, é só um jogo de perda. Mais uma coisa, muitos de vocês me perguntaram como construí tudo isso, e os números neste vídeo cobrem praticamente apenas os resultados. Então , estou escrevendo tudo em um novo livro . O livro se chamará Pass the Prototype e aborda praticamente tudo, além da IA escrevendo seus códigos. Será baseado na história do Tiny Harvest, e a lista de espera já está aberta em passtheprototype.com. O link também está na descrição. Entre na lista de espera se quiser ser o primeiro, obter o preço promocional e também receber o primeiro capítulo assim que estiver pronto.
+
+[13:47] Agora, aqui está o que eu faria de diferente. Primeiramente, eu teria pacotes de apoiador no meu jogo mais cedo. Se você conseguir encontrar esses apoiadores no seu jogo, pessoas que realmente amam o que você faz, você ganhará mais dinheiro com um pacote do que com 20 compras de um pacote pequeno . Depois, eu com certeza me certificaria de configurar um alerta de custos na AWS desde o primeiro dia, porque isso pode economizar muito dinheiro. Se você está no iOS, você realmente quer entrar no programa para pequenas empresas.
+
+[14:14] Uma redução de 15%é muita coisa. E se você quiser experimentar anúncios, recomendo que tente o Google Ads primeiro. Eles parecem ser mais baratos . Anúncios no iOS parecem ser muito caros e, até agora, não funcionaram para mim. Muito bem. Primeiro, obrigado a todos que assistiram a este vídeo e me apoiaram ao longo desta jornada. Vocês têm acompanhado os vídeos do Tiny Harvest desde o primeiro dia e isso significa muito para mim. Vocês demonstraram interesse no jogo e no que tenho feito após o ensino. Então, muito obrigado por tudo isso. Nós definitivamente queremos desenvolver o nosso Tiny Harvest. Temos muitas ideias de como melhorar o jogo, mas além do Tiny Harvest, estamos experimentando com alguns outros jogos. E, naturalmente, vocês verão mais histórias em 2027 sobre os jogos da Tiny Indie.
+
+[14:58] Se quiser experimentar o Tiny Harvest, confira gratuitamente no iOS e Android e , novamente, apenas compras opcionais no aplicativo e sem anúncios. Obrigado por assistir. Continue inscrito se quiser ver para onde meus jogos independentes estão indo em 2027. Compartilharei todas as histórias e os bastidores. Espero encontrar vocês lá e , até lá, boa programação. Simon.

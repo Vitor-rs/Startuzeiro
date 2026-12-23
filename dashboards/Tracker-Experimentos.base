@@ -1,33 +1,28 @@
 filters:
   and:
-    - 'file.ext == "md"'
-    - 'file.inFolder("experimentos")'
-    - 'resource_type == "experiment"'
-
+    - file.ext == "md"
+    - file.inFolder("experimentos")
+    - resource_type == "experiment"
 properties:
   note.id:
-    displayName: "ID"
+    displayName: ID
   note.title:
-    displayName: "Título"
+    displayName: Título
   note.opportunity_id:
-    displayName: "Oportunidade"
+    displayName: Oportunidade
   note.status:
-    displayName: "Status"
+    displayName: Status
   note.budget_max:
-    displayName: "Orçamento Máx."
+    displayName: Orçamento Máx.
   note.currency:
-    displayName: "Moeda"
+    displayName: Moeda
   note.result:
-    displayName: "Resultado"
+    displayName: Resultado
   note.created_at:
-    displayName: "Início"
-
+    displayName: Início
 views:
   - type: table
-    name: "Experimentos Isolados"
-    sort:
-      - property: file.mtime
-        direction: DESC
+    name: Experimentos Isolados
     order:
       - id
       - title
@@ -38,3 +33,6 @@ views:
       - currency
       - result
       - created_at
+    sort:
+      - property: file.mtime
+        direction: DESC

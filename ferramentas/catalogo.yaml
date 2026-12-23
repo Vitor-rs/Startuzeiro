@@ -1,6 +1,6 @@
 # ========================================================
 # Catálogo Oficial de Ferramentas Ativas — Startuzeiro v2
-# Total de Ferramentas Ativas: 42 (Arquivadas: 19)
+# Total de Ferramentas Ativas: 47 (Arquivadas: 19)
 # ========================================================
 
 - id: FER-001
@@ -78,7 +78,8 @@
   descricao: Sistema self-hosted que vigia páginas web e dispara notificações imediatas
     sobre alterações de preços, texto ou estoque.
   potencial_startuzeiro: Monitoramento 24/7 de tabelas de preços de concorrentes,
-    alertas de reposição de estoque para arbitragem e rastreamento de vagas.
+    alertas de reposição de estoque para arbitragem e rastreamento de vagas. (Alternativa
+    enxuta local sem Docker já ativa em scripts/utilitarios/site_watch.py.)
   status: avaliar
 - id: FER-015
   nome: AI Website Cloner Template
@@ -459,3 +460,61 @@
   descricao: Motor SQL in-process com FTS/BM25 para consultar CSV/JSON/Parquet e o
     índice Lakehouse.
   potencial_startuzeiro: Motor do Data Lakehouse local (datasets/lakehouse.duckdb).
+- id: FER-062
+  nome: Apify
+  slug: apify
+  categoria: scraping-automacao
+  tipo: saas-freemium
+  status: ativo
+  url: https://apify.com
+  descricao: Plataforma de Actors para extração estruturada sem login em Instagram,
+    TikTok, Google Maps, G2, Capterra, Trustpilot e Shopify App Store (US$ 5/mês grátis).
+  potencial_startuzeiro: Extração social/reviews via ig_ingest.py, apify_intel.py
+    (meta-ads, gmaps, trustpilot, g2) e MCP oficial stdio @apify/actors-mcp-server.
+- id: FER-063
+  nome: Semrush MCP
+  slug: semrush
+  categoria: inteligencia-seo
+  tipo: saas-pago-fallback
+  status: ativo-fallback
+  url: https://www.semrush.com
+  descricao: Plugin oficial Antigravity com MCP semrush_mcp e 8 skills (keyword-research,
+    competitor-gap, serp-analysis, backlink-audit, technical-seo-audit, internal-link-audit,
+    schema-markup, content-brief).
+  potencial_startuzeiro: Tier 3 (Pago em Fallback Estrito) — tráfego estimado, SEO,
+    backlinks, PPC e lacunas de concorrentes quando Tiers 0-2 não bastarem.
+- id: FER-064
+  nome: Bigdata.com MCP
+  slug: bigdata-com
+  categoria: inteligencia-corporativa
+  tipo: saas-pago-fallback
+  status: ativo-fallback
+  url: https://bigdata.com
+  descricao: Plugin oficial Antigravity com MCP bigdata-com e 24 skills de pesquisa
+    financeira, corporativa, setorial, competitiva e macroeconômica com fontes citadas.
+  potencial_startuzeiro: Tier 3 (Pago em Fallback Estrito) — financials, filings,
+    notícias e sentimento corporativo multi-país quando Tiers 0-2 não bastarem.
+- id: FER-065
+  nome: VirusTotal MCP
+  slug: virustotal
+  categoria: osint-investigacao
+  tipo: saas-freemium-mcp
+  status: ativo
+  url: https://www.virustotal.com
+  descricao: Plugin oficial Antigravity para reputação de domínios, URLs, IPs e hashes
+    com dados históricos de resolução e ameaças.
+  potencial_startuzeiro: Tier 1 ($0) — checagem de reputação e segurança de domínios
+    e URLs em dossiês competitivos.
+- id: FER-066
+  nome: Startuzeiro Multi-Crawler & Intel Suite
+  slug: startuzeiro-intel-suite
+  categoria: scraping-automacao
+  tipo: local-pep723
+  status: ativo
+  url: https://github.com/Vitor-rs/Startuzeiro
+  descricao: Suite local PEP 723 sem Docker composta por ingest_router.py (multi-crawler
+    adaptativo light/standard/deep), site_company_intel.py (RDAP, DNS DoH, crt.sh,
+    stack/pagamentos, Wayback, BrasilAPI, GLEIF, SEC, GitHub), site_watch.py (diff
+    de preços/LPs) e apify_intel.py (meta-ads, gmaps, trustpilot, g2).
+  potencial_startuzeiro: Tier 0 ($0) + Tier 2 (Freemium) — espinha dorsal de coleta
+    e inteligência 360° conectada ao DuckDB Lakehouse.

@@ -1,39 +1,34 @@
 filters:
   and:
-    - 'file.ext == "md"'
+    - file.ext == "md"
     - or:
-        - 'file.inFolder("knowledge")'
-        - 'file.inFolder("yt_base/yt_lake")'
-        - 'file.inFolder("datasets/docs")'
-        - 'file.inFolder("pesquisas")'
-    - 'file.name != "README.md"'
-
+        - file.inFolder("knowledge")
+        - file.inFolder("yt_base/yt_lake")
+        - file.inFolder("datasets/docs")
+        - file.inFolder("pesquisas")
+    - file.name != "README.md"
 properties:
   note.resource_type:
-    displayName: "Tipo"
+    displayName: Tipo
   note.title:
-    displayName: "Título"
+    displayName: Título
   note.status:
-    displayName: "Status"
+    displayName: Status
   note.categoria:
-    displayName: "Categoria"
+    displayName: Categoria
   note.niche:
-    displayName: "Nicho"
+    displayName: Nicho
   note.topics:
-    displayName: "Tópicos"
+    displayName: Tópicos
   note.word_count:
-    displayName: "Palavras"
+    displayName: Palavras
   note.url:
-    displayName: "URL"
+    displayName: URL
   note.created_at:
-    displayName: "Criado em"
-
+    displayName: Criado em
 views:
   - type: table
-    name: "Todos os Recursos"
-    sort:
-      - property: file.mtime
-        direction: DESC
+    name: Todos os Recursos
     order:
       - file.name
       - resource_type
@@ -44,9 +39,11 @@ views:
       - topics
       - word_count
       - url
-
+    sort:
+      - property: file.mtime
+        direction: DESC
   - type: table
-    name: "Por Tipo de Recurso"
+    name: Por Tipo de Recurso
     groupBy:
       property: resource_type
       direction: ASC
@@ -56,19 +53,15 @@ views:
       - status
       - topics
       - word_count
-
   - type: table
-    name: "Vídeos e Documentos"
+    name: Vídeos e Documentos
     filters:
       or:
-        - 'resource_type == "video"'
-        - 'resource_type == "book"'
-        - 'resource_type == "paper"'
-        - 'resource_type == "document"'
-        - 'resource_type == "report"'
-    sort:
-      - property: file.mtime
-        direction: DESC
+        - resource_type == "video"
+        - resource_type == "book"
+        - resource_type == "paper"
+        - resource_type == "document"
+        - resource_type == "report"
     order:
       - file.name
       - resource_type
@@ -76,21 +69,23 @@ views:
       - word_count
       - status
       - url
-
+    sort:
+      - property: file.mtime
+        direction: DESC
   - type: table
-    name: "Ferramentas, GitHub e HF"
+    name: Ferramentas, GitHub e HF
     filters:
       or:
-        - 'resource_type == "tool"'
-        - 'resource_type == "github_repo"'
-        - 'resource_type == "hf_resource"'
-        - 'resource_type == "website"'
-    sort:
-      - property: file.name
-        direction: ASC
+        - resource_type == "tool"
+        - resource_type == "github_repo"
+        - resource_type == "hf_resource"
+        - resource_type == "website"
     order:
       - file.name
       - resource_type
       - categoria
       - status
       - url
+    sort:
+      - property: file.name
+        direction: ASC

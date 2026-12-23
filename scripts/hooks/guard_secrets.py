@@ -29,12 +29,13 @@ SECRET_PATTERNS = [
     ("Google AQ API key", re.compile(r"AQ\.Ab[A-Za-z0-9_-]{20,}")),
     ("Google AIza API key", re.compile(r"AIza[0-9A-Za-z_-]{30,}")),
     ("GitHub PAT", re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}")),
+    ("Apify API token", re.compile(r"apify_api_[A-Za-z0-9]{20,}")),
     ("Slack token", re.compile(r"xox[baprs]-[A-Za-z0-9-]{15,}")),
     ("Private key block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     (
         "Inline API key assignment",
         re.compile(
-            r"(?:BRIGHTDATA|GEMINI|EXA|HUNTER|APOLLO|CLAY)_API_KEY\s*=\s*['\"]?(?!sua_|seu_|your_|<)[A-Za-z0-9_.-]{16,}",
+            r"(?:BRIGHTDATA|GEMINI|EXA|HUNTER|APOLLO|CLAY|APIFY|ASSEMBLYAI|SEMRUSH|BIGDATA|DATAFORSEO|GITHUB)_(?:API_KEY|TOKEN)\s*=\s*['\"]?(?!sua_|seu_|your_|<)[A-Za-z0-9_.-]{16,}",
             re.IGNORECASE,
         ),
     ),

@@ -27,6 +27,8 @@ Sistema self-hosted que vigia páginas web e dispara notificações imediatas so
 ## 💡 Aplicação no Startuzeiro
 Monitoramento 24/7 de tabelas de preços de concorrentes, alertas de reposição de estoque para arbitragem e rastreamento de vagas.
 
+> **Alternativa enxuta local já implementada (sem Docker):** `scripts/utilitarios/site_watch.py` + `ferramentas/watchlist.yaml` (com snapshots e diffs em `datasets/processed/watches/`).
+
 ---
 
 ## 🔗 Conexões

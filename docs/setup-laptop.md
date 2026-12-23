@@ -47,6 +47,7 @@ Todos os segredos do projeto usam o prefixo `startuzeiro-` no projeto GCP **`sta
 | `APOLLO_API_KEY` | `startuzeiro-apollo-api-key` |
 | `CLAY_API_KEY` | `startuzeiro-clay-api-key` |
 | `HF_TOKEN` | `startuzeiro-hf-token` |
+| `APIFY_TOKEN` | `startuzeiro-apify-token` |
 
 Comandos disponíveis (nenhum imprime valores no terminal):
 
@@ -68,7 +69,8 @@ uv run scripts/setup/sync_secrets.py pull
 
 ## 4. Plugins recomendados no Antigravity
 
-- **Ativos para o Startuzeiro:** `obsidian`, `chrome-devtools-plugin` (+ MCP standalone `chrome-devtools-mcp`), `scrapling` (MCP local), `keenable`, `bright-data`, `stitch`, `mobbin`, `modern-web-guidance-plugin`, `gemini-api`, `context7`, `algolia-docsearch`, `google-developer-knowledge`, `virustotal`, `github`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `gcalendar`, `egm`.
+- **Ativos para o Startuzeiro:** `obsidian`, `chrome-devtools-plugin` (+ MCP standalone `chrome-devtools-mcp`), `scrapling` (MCP local), `apify` (MCP local stdio), `keenable`, `virustotal`, `stitch`, `mobbin`, `modern-web-guidance-plugin`, `gemini-api`, `context7`, `algolia-docsearch`, `google-developer-knowledge`, `github`, `gdrive`, `gdocs`, `gsheets`, `gslides`, `gcalendar`, `egm`.
+- **Ativos em Tier 3 (Pagos em Fallback Estrito):** `semrush`, `bigdata-com`, `bright-data` (use somente quando Tiers 0–2 não cobrirem o dado).
 - **Desativados neste fluxo:** `harness-antigravity`, `figma`, `firecrawl`, `google-antigravity-sdk`, `android-cli-plugin`, `scientific-literature`, `science-overview`, `firebase`, `google-cloud-developer`, `cloudflare`, `data-agent-kit-plugin`.
 
 Após rodar o setup em uma nova máquina, **reinicie a sessão do Antigravity** para recarregar MCPs, skills, agentes e hooks.

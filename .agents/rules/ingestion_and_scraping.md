@@ -3,13 +3,19 @@ trigger: model_decision
 description: "Rules whenever scraping websites, fetching SERPs, extracting PDF/EPUB/DOCX documents, or cataloging tools, GitHub repos, Hugging Face resources, papers, or books into the Startuzeiro Lakehouse."
 ---
 
-# Padrão de Ingestão, Scraping e Classificação do Lakehouse
+# Padrão de Ingestão, Multi-Crawler e Inteligência 360°
 
-1. **Escada de scraping:** tente primeiro **Scrapling MCP** (`scrapling`), depois **Keenable**, depois **Bright Data** (SERPs por país e páginas difíceis) e **Chrome DevTools** (Ad Libraries / SPA interativa).
-2. **Documentos locais (PDF/EPUB/MOBI/XPS/FB2/CBZ):** converta obrigatoriamente com **PyMuPDF4LLM** via:
-   ```powershell
-   uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report>
-   ```
-3. **Classificação obrigatória (`resource_type`):** toda nota salva em `knowledge/`, `datasets/docs/`, `yt_base/yt_lake/`, `pesquisas/`, `oportunidades/` ou `experimentos/` deve declarar no YAML um `resource_type` válido:
-   - `tool` | `github_repo` | `hf_resource` | `paper` | `book` | `document` | `report` | `video` | `website` | `concept` | `playbook` | `research` | `opportunity` | `experiment`
-4. **Atualização do índice:** ao finalizar a ingestão, execute `uv run scripts/utilitarios/lakehouse_index.py build` para atualizar BM25 (`resources` + `chunks`) e arestas do grafo.
+1. **Porta de entrada adaptativa (Tier 0, `$0`):** prefira `scripts/utilitarios/ingest_router.py "<url_ou_arquivo>"` (perfis `auto` / `light` / `standard` / `deep` + `--intel`).
+   - Wikipedia → API REST/MediaWiki (`light`, `$0`)
+   - GitHub / Hugging Face / Reddit / Gov → APIs públicas ou HTTP/Scrapling
+   - Sites comerciais / landing pages / lojas → cascata HTTP → Scrapling `get` → Scrapling `fetch` + `site_company_intel.py`
+2. **Inteligência estruturada de sites/empresas:**
+   - **Tier 0 (`$0`):** `uv run scripts/utilitarios/site_company_intel.py "<url>"` (RDAP, Cloudflare DoH DNS, `crt.sh`, tech stack/checkout, `robots`/`sitemap`/`llms.txt`, Wayback CDX, BrasilAPI CNPJ/QSA, GLEIF, SEC EDGAR, GitHub API) e `uv run scripts/utilitarios/site_watch.py` (diff local de preços/LPs sem Docker).
+   - **Tier 1 (`$0`):** Scrapling MCP, Keenable MCP, VirusTotal MCP e Chrome DevTools MCP.
+   - **Tier 2 (Freemium):** `uv run scripts/utilitarios/ig_ingest.py "<url_ig>"` (Instagram sem login) e `uv run scripts/utilitarios/apify_intel.py <meta-ads|gmaps|trustpilot|g2> ...` (use `--dry-run` antes de lotes grandes). Chaves B2B opcionais (Hunter/Exa/Apollo) só rodam com `--enrich-optional`.
+   - **Tier 3 (Pagos em Fallback Estrito):** **Semrush MCP**, **Bigdata.com MCP** e **Bright Data MCP** — acione **apenas** se os Tiers 0–2 não fornecerem o dado necessário (ex.: tráfego estimado, filings/financials ou SERP bloqueada).
+3. **Documentos locais (PDF/EPUB/MOBI/XPS/FB2/CBZ):** converta obrigatoriamente com **PyMuPDF4LLM** via `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report> [--index]`. Se o script sinalizar `needs_ocr: true` (`<25` palavras/pág em PDF), recomende OCR (`FER-018` PaddleOCR ou leitura multimodal).
+4. **Mídia local (áudio/vídeo):** `ingest_router.py` prepara ponto de extensão `--transcribe-engine none|gemini|whisperx|assemblyai`.
+5. **Ética / Anti-bypass:** nunca burlar logins, age-gates, paywalls ou CAPTCHAs; registre `blocked_reason` no `manifest.json` Bronze.
+6. **Classificação obrigatória (`resource_type`):** `tool` | `github_repo` | `hf_resource` | `paper` | `book` | `document` | `report` | `video` | `website` | `concept` | `playbook` | `research` | `opportunity` | `experiment`.
+7. **Atualização do índice:** ao finalizar, execute `uv run scripts/utilitarios/lakehouse_index.py build`.

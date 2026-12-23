@@ -1,39 +1,36 @@
 filters:
   and:
-    - 'file.ext == "md"'
-    - 'file.inFolder("oportunidades")'
-    - 'file.name != "README.md"'
-
+    - file.ext == "md"
+    - file.inFolder("oportunidades")
+    - file.name != "README.md"
 formulas:
-  ice_calc: 'if(ice_i && ice_c && ice_e, ice_i * ice_c * ice_e, ice_score)'
-
+  ice_calc: if(ice_i && ice_c && ice_e, ice_i * ice_c * ice_e, ice_score)
 properties:
   note.id:
-    displayName: "ID"
+    displayName: ID
   note.title:
-    displayName: "Oportunidade"
+    displayName: Oportunidade
   note.niche:
-    displayName: "Nicho"
+    displayName: Nicho
   note.status:
-    displayName: "Status"
+    displayName: Status
   note.target_markets:
-    displayName: "Mercados"
+    displayName: Mercados
   note.currency:
-    displayName: "Moeda"
+    displayName: Moeda
   note.target_monthly_rev_brl:
-    displayName: "Meta Mensal (BRL eq.)"
+    displayName: Meta Mensal (BRL eq.)
   note.payment_rail:
-    displayName: "Recebimento"
+    displayName: Recebimento
   note.ice_score:
-    displayName: "ICE"
+    displayName: ICE
   formula.ice_calc:
-    displayName: "ICE Calc"
-
+    displayName: ICE Calc
 views:
   - type: kanban
-    name: "Kanban por Status"
+    name: Kanban por Status
     groupBy:
-      property: note.status
+      property: status
       direction: ASC
     groupOrder:
       - descoberta
@@ -49,14 +46,8 @@ views:
       - target_markets
       - currency
       - formula.ice_calc
-
   - type: table
-    name: "Ranking ICE Internacional"
-    sort:
-      - property: ice_score
-        direction: DESC
-      - property: file.name
-        direction: ASC
+    name: Ranking ICE Internacional
     order:
       - id
       - file.name
@@ -68,3 +59,8 @@ views:
       - payment_rail
       - ice_score
       - formula.ice_calc
+    sort:
+      - property: ice_score
+        direction: DESC
+      - property: file.name
+        direction: ASC

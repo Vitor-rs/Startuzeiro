@@ -65,6 +65,12 @@ if (-not $SkipScrapling) {
         agy mcp add scrapling $scraplingMcpExe
         Write-Host "  [OK] MCP 'scrapling' registrado no Antigravity." -ForegroundColor Green
     }
+    $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+    $apifyLauncher = Join-Path $RepoRoot "scripts\utilitarios\apify_mcp_launcher.mjs"
+    if ($nodeCmd -and (Test-Path $apifyLauncher) -and (Get-Command agy -ErrorAction SilentlyContinue)) {
+        agy mcp add apify $nodeCmd.Source $apifyLauncher
+        Write-Host "  [OK] MCP stdio 'apify' registrado no Antigravity (via .env / Secret Manager)." -ForegroundColor Green
+    }
 }
 
 # 4. Sincronizar segredos do Google Cloud Secret Manager (sem alterar projeto global)

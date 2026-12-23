@@ -284,6 +284,8 @@ def cmd_build() -> None:
 
     edges_set: set[tuple[str, str, str, str]] = set()
     for src, target, rel_type in raw_links:
+        if target.strip().lower().endswith(".base"):
+            continue
         dst = resolve_target(target, by_path, by_stem, by_id)
         if dst == src:
             continue
