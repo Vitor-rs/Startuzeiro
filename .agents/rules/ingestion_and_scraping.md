@@ -11,5 +11,5 @@ description: "Rules whenever scraping websites, fetching SERPs, extracting PDF/E
    uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report>
    ```
 3. **Classificação obrigatória (`resource_type`):** toda nota salva em `knowledge/`, `datasets/docs/`, `yt_base/yt_lake/`, `pesquisas/`, `oportunidades/` ou `experimentos/` deve declarar no YAML um `resource_type` válido:
-   - `tool` | `github_repo` | `hf_resource` | `paper` | `book` | `video` | `website` | `concept` | `playbook` | `research` | `opportunity` | `experiment`
+   - `tool` | `github_repo` | `hf_resource` | `paper` | `book` | `document` | `report` | `video` | `website` | `concept` | `playbook` | `research` | `opportunity` | `experiment`
 4. **Atualização do índice:** ao finalizar a ingestão, execute `uv run scripts/utilitarios/lakehouse_index.py build` para atualizar BM25 (`resources` + `chunks`) e arestas do grafo.

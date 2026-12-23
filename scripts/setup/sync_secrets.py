@@ -132,7 +132,8 @@ def list_secrets_json(project: str, prefix: str) -> list[dict]:
     raw = res.stdout.strip()
     if not raw:
         return []
-    return json.loads(raw)
+    items = json.loads(raw)
+    return [s for s in items if s.get("name", "").split("/")[-1].startswith(prefix)]
 
 
 def cmd_status(project: str, prefix: str) -> None:

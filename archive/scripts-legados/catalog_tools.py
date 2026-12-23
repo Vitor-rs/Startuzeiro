@@ -1,3 +1,7 @@
+"""LEGADO v1 (ARQUIVADO) — não executar sobre o catálogo v2.
+Preservado apenas como histórico do mapeamento inicial de 56 ferramentas.
+"""
+
 import sys
 from pathlib import Path
 
@@ -567,102 +571,107 @@ TOOLS = [
     }
 ]
 
-# 1. Salvar ferramentas/catalogo.yaml com categorias e tipos
-yaml_path = Path("ferramentas/catalogo.yaml")
-yaml_path.parent.mkdir(exist_ok=True)
 
-with open(yaml_path, "w", encoding="utf-8") as f:
-    f.write("# ========================================================\n")
-    f.write("# Catálogo Oficial de Ferramentas - Startuzeiro\n")
-    f.write(f"# Total de Ferramentas: {len(TOOLS)}\n")
-    f.write("# ========================================================\n\n")
+def main() -> None:
+    # 1. Salvar ferramentas/catalogo.yaml com categorias e tipos
+    yaml_path = Path("ferramentas/catalogo.yaml")
+    yaml_path.parent.mkdir(exist_ok=True)
+
+    with open(yaml_path, "w", encoding="utf-8") as f:
+        f.write("# ========================================================\n")
+        f.write("# Catálogo Oficial de Ferramentas - Startuzeiro\n")
+        f.write(f"# Total de Ferramentas: {len(TOOLS)}\n")
+        f.write("# ========================================================\n\n")
+        for t in TOOLS:
+            f.write(f"- id: {t['id']}\n")
+            f.write(f"  nome: \"{t['nome']}\"\n")
+            f.write(f"  slug: \"{t['slug']}\"\n")
+            f.write(f"  categoria: \"{t['categoria']}\"\n")
+            f.write(f"  tipo: \"{t['tipo']}\"\n")
+            f.write(f"  url: \"{t['url']}\"\n")
+            f.write(f"  descricao: \"{t['descricao']}\"\n")
+            f.write(f"  potencial_startuzeiro: \"{t['potencial']}\"\n\n")
+
+    print(f"[OK] {yaml_path} atualizado!")
+
+    # 2. Atualizar knowledge/ferramentas/<slug>.md
+    kd = Path("knowledge/ferramentas")
+    kd.mkdir(parents=True, exist_ok=True)
+
     for t in TOOLS:
-        f.write(f"- id: {t['id']}\n")
-        f.write(f"  nome: \"{t['nome']}\"\n")
-        f.write(f"  slug: \"{t['slug']}\"\n")
-        f.write(f"  categoria: \"{t['categoria']}\"\n")
-        f.write(f"  tipo: \"{t['tipo']}\"\n")
-        f.write(f"  url: \"{t['url']}\"\n")
-        f.write(f"  descricao: \"{t['descricao']}\"\n")
-        f.write(f"  potencial_startuzeiro: \"{t['potencial']}\"\n\n")
+        md_file = kd / f"{t['slug']}.md"
+        content = f"""---
+    id: {t['id']}
+    nome: "{t['nome']}"
+    categoria: "{t['categoria']}"
+    tipo: "{t['tipo']}"
+    url: "{t['url']}"
+    tags: [ferramenta, {t['categoria']}, {t['tipo']}]
+    ---
 
-print(f"[OK] {yaml_path} atualizado!")
+    # {t['nome']}
 
-# 2. Atualizar knowledge/ferramentas/<slug>.md
-kd = Path("knowledge/ferramentas")
-kd.mkdir(parents=True, exist_ok=True)
+    ## 📌 O que é
+    {t['descricao']}
 
-for t in TOOLS:
-    md_file = kd / f"{t['slug']}.md"
-    content = f"""---
-id: {t['id']}
-nome: "{t['nome']}"
-categoria: "{t['categoria']}"
-tipo: "{t['tipo']}"
-url: "{t['url']}"
-tags: [ferramenta, {t['categoria']}, {t['tipo']}]
----
+    - **🔗 URL Oficial:** [{t['url']}]({t['url']})
+    - **📂 Categoria:** `{t['categoria']}`
+    - **⚙️ Tipo:** `{t['tipo']}`
 
-# {t['nome']}
+    ---
 
-## 📌 O que é
-{t['descricao']}
+    ## 💡 Aplicação no Startuzeiro
+    {t['potencial']}
 
-- **🔗 URL Oficial:** [{t['url']}]({t['url']})
-- **📂 Categoria:** `{t['categoria']}`
-- **⚙️ Tipo:** `{t['tipo']}`
+    ---
 
----
+    ## 🔗 Conexões
+    - [[README|Índice de Ferramentas]]
+    - [[metodologia/templates/template-pesquisa|Template de Pesquisa]]
+    """
+        with open(md_file, "w", encoding="utf-8") as f:
+            f.write(content)
 
-## 💡 Aplicação no Startuzeiro
-{t['potencial']}
+    print(f"[OK] {len(TOOLS)} notas individuais geradas em {kd}!")
 
----
+    # 3. Gerar README.md do catálogo em knowledge/ferramentas/README.md
+    readme_path = kd / "README.md"
+    with open(readme_path, "w", encoding="utf-8") as f:
+        f.write("# 🛠️ Catálogo de Ferramentas do Startuzeiro\n\n")
+        f.write(f"Total de ferramentas catalogadas: **{len(TOOLS)}**\n\n")
+        f.write("Este índice reúne todas as ferramentas extraídas dos favoritos do Chrome, totalmente estruturadas por **Categoria** e **Tipo**, conectadas diretamente ao grafo de conhecimento do Obsidian e do laboratório.\n\n")
+        f.write("---\n\n")
 
-## 🔗 Conexões
-- [[README|Índice de Ferramentas]]
-- [[metodologia/templates/template-pesquisa|Template de Pesquisa]]
-"""
-    with open(md_file, "w", encoding="utf-8") as f:
-        f.write(content)
+        # Mapeamento de títulos bonitos de categoria
+        CAT_TITLES = {
+            "video-conteudo": "🎥 Vídeo & Conteúdo (Cortes, YouTube, Viralização)",
+            "osint-investigacao": "🕵️ OSINT & Investigação (Reconhecimento Facial, Geolocalização, Dark Web)",
+            "scraping-automacao": "🕷️ Scraping & Automação Web (Monitores, OCR, Extratores)",
+            "agentes-ia": "🤖 Agentes de IA & Automação Inteligente",
+            "audio-voz": "🎙️ Áudio & Voz com IA",
+            "design-assets": "🎨 Design, Imagens & Assets Visuais",
+            "copywriting-marketing": "✍️ Copywriting & Otimização de Marketing",
+            "apresentacoes-pitch": "📊 Apresentações, Slides & Pitch Decks com IA",
+            "produtividade-ideias": "🧠 Mapeamento Mental & Ideação",
+            "utilitarios-seguranca": "🛡️ Utilitários de Segurança & Testes",
+            "pesquisa-mercado": "🔍 Pesquisa de Mercado & Descoberta",
+            "servicos-consultoria": "💼 Modelos de Serviço & Consultoria",
+            "engenharia-estudo": "📚 Engenharia de Software, Arquitetura & Estudos",
+        }
 
-print(f"[OK] {len(TOOLS)} notas individuais geradas em {kd}!")
+        categories = list(CAT_TITLES.keys())
+        for cat in categories:
+            cat_tools = [t for t in TOOLS if t["categoria"] == cat]
+            if not cat_tools:
+                continue
+            f.write(f"## {CAT_TITLES.get(cat, cat.upper())} ({len(cat_tools)} itens)\n\n")
+            f.write("| ID | Ferramenta | Tipo | Descrição | Link |\n")
+            f.write("| :--- | :--- | :--- | :--- | :--- |\n")
+            for t in cat_tools:
+                f.write(f"| `{t['id']}` | **[[{t['slug']}\\|{t['nome']}]]** | `{t['tipo']}` | {t['descricao']} | [Acessar ↗]({t['url']}) |\n")
+            f.write("\n---\n\n")
 
-# 3. Gerar README.md do catálogo em knowledge/ferramentas/README.md
-readme_path = kd / "README.md"
-with open(readme_path, "w", encoding="utf-8") as f:
-    f.write("# 🛠️ Catálogo de Ferramentas do Startuzeiro\n\n")
-    f.write(f"Total de ferramentas catalogadas: **{len(TOOLS)}**\n\n")
-    f.write("Este índice reúne todas as ferramentas extraídas dos favoritos do Chrome, totalmente estruturadas por **Categoria** e **Tipo**, conectadas diretamente ao grafo de conhecimento do Obsidian e do laboratório.\n\n")
-    f.write("---\n\n")
+    print(f"[OK] Índice {readme_path} gerado com sucesso!")
 
-    # Mapeamento de títulos bonitos de categoria
-    CAT_TITLES = {
-        "video-conteudo": "🎥 Vídeo & Conteúdo (Cortes, YouTube, Viralização)",
-        "osint-investigacao": "🕵️ OSINT & Investigação (Reconhecimento Facial, Geolocalização, Dark Web)",
-        "scraping-automacao": "🕷️ Scraping & Automação Web (Monitores, OCR, Extratores)",
-        "agentes-ia": "🤖 Agentes de IA & Automação Inteligente",
-        "audio-voz": "🎙️ Áudio & Voz com IA",
-        "design-assets": "🎨 Design, Imagens & Assets Visuais",
-        "copywriting-marketing": "✍️ Copywriting & Otimização de Marketing",
-        "apresentacoes-pitch": "📊 Apresentações, Slides & Pitch Decks com IA",
-        "produtividade-ideias": "🧠 Mapeamento Mental & Ideação",
-        "utilitarios-seguranca": "🛡️ Utilitários de Segurança & Testes",
-        "pesquisa-mercado": "🔍 Pesquisa de Mercado & Descoberta",
-        "servicos-consultoria": "💼 Modelos de Serviço & Consultoria",
-        "engenharia-estudo": "📚 Engenharia de Software, Arquitetura & Estudos",
-    }
-
-    categories = list(CAT_TITLES.keys())
-    for cat in categories:
-        cat_tools = [t for t in TOOLS if t["categoria"] == cat]
-        if not cat_tools:
-            continue
-        f.write(f"## {CAT_TITLES.get(cat, cat.upper())} ({len(cat_tools)} itens)\n\n")
-        f.write("| ID | Ferramenta | Tipo | Descrição | Link |\n")
-        f.write("| :--- | :--- | :--- | :--- | :--- |\n")
-        for t in cat_tools:
-            f.write(f"| `{t['id']}` | **[[{t['slug']}\\|{t['nome']}]]** | `{t['tipo']}` | {t['descricao']} | [Acessar ↗]({t['url']}) |\n")
-        f.write("\n---\n\n")
-
-print(f"[OK] Índice {readme_path} gerado com sucesso!")
+if __name__ == "__main__":
+    main()

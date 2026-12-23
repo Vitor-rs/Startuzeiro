@@ -5,14 +5,14 @@ resource_type: video
 title: How to make your first $1,000 online
 channel: Ali Abdaal
 publish_date: Sep 7, 2026
-duration_min: '-'
+duration_min: 21.5
 word_count: 6864
 chapters_count: 0
 views: 249,773 views
 url: https://www.youtube.com/watch?v=CzDTaLqozlQ
-summary: '[0.08s] In this video, we''re going to break down [1.04s] the 1K ladder
-  for the step-by-step [3.12s] approach to make your first $1,000 [4.72s] online.
-  If you actually just follow the [6.56s] instructions in this video...'
+summary: In this video, we're going to break down the 1K ladder for the step-by-step
+  approach to make your first $1,000 online. If you actually just follow the instructions
+  in this video step by step, then I guarantee this wil...
 topics: []
 status: raw
 created_at: '2026-09-22 01:47:13'
@@ -34,7 +34,7 @@ tags:
 
 ## 📌 Assunto Resumido
 
-[0.08s] In this video, we're going to break down [1.04s] the 1K ladder for the step-by-step [3.12s] approach to make your first $1,000 [4.72s] online. If you actually just follow the [6.56s] instructions in this video...
+In this video, we're going to break down the 1K ladder for the step-by-step approach to make your first $1,000 online. If you actually just follow the instructions in this video step by step, then I guarantee this wil...
 
 ---
 

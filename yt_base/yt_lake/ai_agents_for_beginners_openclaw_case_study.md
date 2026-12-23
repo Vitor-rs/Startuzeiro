@@ -5,7 +5,7 @@ resource_type: video
 title: AI Agents For Beginners – OpenClaw Case Study
 channel: freeCodeCamp.org
 publish_date: Jul 7, 2026
-duration_min: '-'
+duration_min: 185.9
 word_count: 33490
 chapters_count: 0
 views: 148,637 views

@@ -2,9 +2,10 @@
 .SYNOPSIS
     Configura uma nova máquina Windows para o projeto Startuzeiro v2 (sem chaves hardcoded).
 .DESCRIPTION
-    Verifica pré-requisitos (uv, git, agy, gcloud, obsidian), instala/atualiza Scrapling[all]
-    + navegadores, registra o servidor MCP 'scrapling' no Antigravity, opcionalmente puxa
-    segredos do Google Cloud Secret Manager (projeto startuzeiro-lab) e constrói o Lakehouse DuckDB.
+    Verifica pré-requisitos (uv, git, agy, gcloud, obsidian), cria .env a partir do placeholder
+    se necessário, instala/atualiza Scrapling[all] + navegadores, registra o servidor MCP
+    'scrapling' no Antigravity, opcionalmente puxa segredos do Google Cloud Secret Manager
+    (projeto startuzeiro-lab) e constrói o Lakehouse DuckDB.
 #>
 param(
     [switch]$SkipScrapling,
@@ -30,18 +31,35 @@ foreach ($t in $Tools) {
     }
 }
 
-# 2. Instalar/atualizar Scrapling + navegadores + MCP no Antigravity
+# 2. Garantir .env a partir de placeholder ANTES do pull de segredos
+if (-not (Test-Path (Join-Path $RepoRoot ".env"))) {
+    Copy-Item (Join-Path $RepoRoot ".env.example") (Join-Path $RepoRoot ".env")
+    Write-Host "  [INFO] .env criado a partir de .env.example (placeholders)." -ForegroundColor Yellow
+}
+
+# 3. Instalar/atualizar Scrapling + navegadores + MCP no Antigravity
 if (-not $SkipScrapling) {
     Write-Host "`n--- Instalando Scrapling[all] via uv tool ---" -ForegroundColor Cyan
+    $prevPref = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     uv tool install --python 3.13 --force "scrapling[all]"
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Fallback para Python 3.12..." -ForegroundColor Yellow
         uv tool install --python 3.12 --force "scrapling[all]"
     }
+    $scraplingExit = $LASTEXITCODE
+    $ErrorActionPreference = $prevPref
+    if ($scraplingExit -ne 0) {
+        Write-Host "  [AVISO] Falha ao instalar scrapling[all] (exit=$scraplingExit)." -ForegroundColor Yellow
+    }
+
     $scraplingExe = Join-Path $env:USERPROFILE ".local\bin\scrapling.exe"
     $scraplingMcpExe = Join-Path $env:USERPROFILE ".local\bin\scrapling-mcp.exe"
     if (Test-Path $scraplingExe) {
+        $prevPref = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
         & $scraplingExe install
+        $ErrorActionPreference = $prevPref
     }
     if ((Test-Path $scraplingMcpExe) -and (Get-Command agy -ErrorAction SilentlyContinue)) {
         agy mcp add scrapling $scraplingMcpExe
@@ -49,21 +67,19 @@ if (-not $SkipScrapling) {
     }
 }
 
-# 3. Sincronizar segredos do Google Cloud Secret Manager (sem alterar projeto global)
+# 4. Sincronizar segredos do Google Cloud Secret Manager (sem alterar projeto global)
 if (-not $SkipSecrets) {
     Write-Host "`n--- Verificando Google Cloud Secret Manager (startuzeiro-lab) ---" -ForegroundColor Cyan
     if (Get-Command gcloud -ErrorAction SilentlyContinue) {
+        $prevPref = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
         uv run scripts/setup/sync_secrets.py pull
-        if ($LASTEXITCODE -ne 0) {
+        $pullExit = $LASTEXITCODE
+        $ErrorActionPreference = $prevPref
+        if ($pullExit -ne 0) {
             Write-Host "  [AVISO] Não foi possível puxar segredos (rode 'gcloud auth login' se necessário)." -ForegroundColor Yellow
         }
     }
-}
-
-# 4. Garantir .env a partir de placeholder caso não exista
-if (-not (Test-Path (Join-Path $RepoRoot ".env"))) {
-    Copy-Item (Join-Path $RepoRoot ".env.example") (Join-Path $RepoRoot ".env")
-    Write-Host "  [INFO] .env criado a partir de .env.example (preencha ou use sync_secrets.py pull)." -ForegroundColor Yellow
 }
 
 # 5. Construir índice DuckDB Lakehouse

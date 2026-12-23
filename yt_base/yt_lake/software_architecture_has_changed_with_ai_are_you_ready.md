@@ -5,14 +5,14 @@ resource_type: video
 title: 'Software Architecture Has Changed with AI: Are You Ready?'
 channel: Full Cycle
 publish_date: Sep 8, 2026
-duration_min: '-'
+duration_min: 32.5
 word_count: 5806
 chapters_count: 0
 views: 4,534 views
 url: https://www.youtube.com/watch?v=amvOfi86IC8
-summary: '[0.0s] Olha só que interessante, tá? Ah, quando [3.719s] a gente tá falando
-  na parte de [5.44s] arquitetura, né, na era da IA, a gente [9.08s] vai começar entrando
-  numa lista, como [11.679s] que eu posso dizer? Que es...'
+summary: Olha só que interessante, tá? Ah, quando a gente tá falando na parte de arquitetura,
+  né, na era da IA, a gente vai começar entrando numa lista, como que eu posso dizer?
+  Que essa lista que eu tô passando aqui para você...
 topics: []
 status: raw
 created_at: '2026-09-22 15:38:10'
@@ -33,7 +33,7 @@ tags:
 ---
 
 ## 📌 Assunto Resumido
-[0.0s] Olha só que interessante, tá? Ah, quando [3.719s] a gente tá falando na parte de [5.44s] arquitetura, né, na era da IA, a gente [9.08s] vai começar entrando numa lista, como [11.679s] que eu posso dizer? Que es...
+Olha só que interessante, tá? Ah, quando a gente tá falando na parte de arquitetura, né, na era da IA, a gente vai começar entrando numa lista, como que eu posso dizer? Que essa lista que eu tô passando aqui para você...
 
 ---
 

@@ -2,11 +2,11 @@
   "startuzeiro-secret-guard": {
     "PreToolUse": [
       {
-        "matcher": "run_command",
+        "matcher": "run_command|write_file|edit_file",
         "hooks": [
           {
             "type": "command",
-            "command": "uv run ../scripts/hooks/guard_secrets.py",
+            "command": "if exist ..\\scripts\\hooks\\guard_secrets.py (uv run ..\\scripts\\hooks\\guard_secrets.py) else (uv run scripts\\hooks\\guard_secrets.py)",
             "timeout": 15
           }
         ]

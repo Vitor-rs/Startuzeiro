@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
+#     "pymupdf>=1.24.0",
 #     "pymupdf4llm>=0.0.17",
 #     "markitdown[all]>=0.1.0",
 #     "pyyaml>=6.0.0",
@@ -107,24 +108,28 @@ def main() -> None:
         sys.exit(1)
 
     ext = input_path.suffix.lower()
-    if args.engine == "auto":
-        if ext in PYMUPDF_EXTS:
-            try:
-                content, page_count = convert_with_pymupdf(input_path)
-                selected_engine = "pymupdf4llm"
-            except Exception as e:
-                print(f"[AVISO] PyMuPDF4LLM falhou ({e}); tentando fallback MarkItDown...", file=sys.stderr)
+    try:
+        if args.engine == "auto":
+            if ext in PYMUPDF_EXTS:
+                try:
+                    content, page_count = convert_with_pymupdf(input_path)
+                    selected_engine = "pymupdf4llm"
+                except Exception as e:
+                    print(f"[AVISO] PyMuPDF4LLM falhou ({e}); tentando fallback MarkItDown...", file=sys.stderr)
+                    content, page_count = convert_with_markitdown(input_path)
+                    selected_engine = "markitdown"
+            else:
                 content, page_count = convert_with_markitdown(input_path)
                 selected_engine = "markitdown"
+        elif args.engine == "pymupdf":
+            content, page_count = convert_with_pymupdf(input_path)
+            selected_engine = "pymupdf4llm"
         else:
             content, page_count = convert_with_markitdown(input_path)
             selected_engine = "markitdown"
-    elif args.engine == "pymupdf":
-        content, page_count = convert_with_pymupdf(input_path)
-        selected_engine = "pymupdf4llm"
-    else:
-        content, page_count = convert_with_markitdown(input_path)
-        selected_engine = "markitdown"
+    except Exception as e:
+        print(f"[ERRO] Falha ao converter '{input_path}': {e}", file=sys.stderr)
+        sys.exit(1)
 
     slug = normalize_slug(input_path.name)
     title = sanitize_title(input_path.name)

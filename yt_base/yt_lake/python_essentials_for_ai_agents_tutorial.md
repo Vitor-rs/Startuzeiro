@@ -5,7 +5,7 @@ resource_type: video
 title: Python Essentials for AI Agents – Tutorial
 channel: freeCodeCamp.org
 publish_date: Feb 25, 2026
-duration_min: '-'
+duration_min: 378.6
 word_count: 68526
 chapters_count: 0
 views: 247,484 views

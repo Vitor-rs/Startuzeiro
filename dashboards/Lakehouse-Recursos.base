@@ -17,6 +17,8 @@ properties:
     displayName: "Status"
   note.categoria:
     displayName: "Categoria"
+  note.niche:
+    displayName: "Nicho"
   note.topics:
     displayName: "Tópicos"
   note.word_count:
@@ -38,6 +40,7 @@ views:
       - title
       - status
       - categoria
+      - niche
       - topics
       - word_count
       - url
@@ -62,6 +65,7 @@ views:
         - 'resource_type == "book"'
         - 'resource_type == "paper"'
         - 'resource_type == "document"'
+        - 'resource_type == "report"'
     sort:
       - property: file.mtime
         direction: DESC

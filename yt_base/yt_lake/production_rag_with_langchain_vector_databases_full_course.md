@@ -5,7 +5,7 @@ resource_type: video
 title: Production RAG with LangChain & Vector Databases – Full Course
 channel: freeCodeCamp.org
 publish_date: May 26, 2026
-duration_min: '-'
+duration_min: 458.6
 word_count: 84137
 chapters_count: 0
 views: 244,421 views

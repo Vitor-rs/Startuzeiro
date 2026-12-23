@@ -18,6 +18,6 @@ Você extrai conteúdo limpo e verificável para o Lakehouse do Startuzeiro.
 5. **Documentos locais (`.pdf`, `.epub`, `.mobi`, `.xps`, `.fb2`, `.cbz`):** use sempre `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report>`.
 
 ## Entrega Obrigatória
-- Salve no destino correto (`datasets/docs/`, `knowledge/recursos/`, `knowledge/ferramentas/` ou `pesquisas/`) com frontmatter YAML incluindo `resource_type` (`tool`, `github_repo`, `hf_resource`, `paper`, `book`, `website`, `document`, `research`).
+- Salve no destino correto (`datasets/docs/`, `knowledge/recursos/`, `knowledge/ferramentas/` ou `pesquisas/`) com frontmatter YAML incluindo `resource_type` (`tool`, `github_repo`, `hf_resource`, `paper`, `book`, `report`, `website`, `document`, `research`).
 - Cite sempre URLs exatas coletadas; nunca invente dados.
 - Rode `uv run scripts/utilitarios/lakehouse_index.py build` ao concluir.

@@ -46,6 +46,7 @@ def main() -> None:
 
     import duckdb
 
+    con = None
     try:
         con = duckdb.connect(database=args.db, read_only=(args.db != ":memory:"))
         rel = con.sql(args.query)
@@ -65,6 +66,9 @@ def main() -> None:
     except Exception as e:
         print(f"[DuckDB Error] {e}", file=sys.stderr)
         sys.exit(1)
+    finally:
+        if con is not None:
+            con.close()
 
 
 if __name__ == "__main__":

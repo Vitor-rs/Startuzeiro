@@ -12,8 +12,8 @@ Esta pasta é uma das mais importantes do laboratório **Startuzeiro**.
 ---
 
 ## Como arquivar uma oportunidade
-Quando uma oportunidade for considerada inviável (na fase de `investigacao` ou após um `experimento` sem tração):
-1. Altere o frontmatter dela para `status: descartado`.
+Quando uma oportunidade for considerada inviável (na fase de `pesquisando`, `critica` ou após um experimento em `validando` sem tração):
+1. Altere o frontmatter dela para `status: arquivada`.
 2. Adicione uma seção no final chamada `## 9. Motivo do Descarte & Aprendizado`.
 3. Mova o arquivo para esta pasta `archive/`.
 

@@ -2,10 +2,13 @@ filters:
   and:
     - 'file.ext == "md"'
     - 'file.inFolder("experimentos")'
+    - 'resource_type == "experiment"'
 
 properties:
   note.id:
     displayName: "ID"
+  note.title:
+    displayName: "Título"
   note.opportunity_id:
     displayName: "Oportunidade"
   note.status:
@@ -27,6 +30,7 @@ views:
         direction: DESC
     order:
       - id
+      - title
       - file.name
       - opportunity_id
       - status

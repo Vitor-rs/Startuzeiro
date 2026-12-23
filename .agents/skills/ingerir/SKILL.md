@@ -12,6 +12,6 @@ description: >-
    - **`.docx`, `.pptx`, `.xlsx`, `.html`, `.csv`:** mesmo script (usa `MarkItDown`).
    - **URL (site, artigo, repo GitHub, Hugging Face):** extraia com **Scrapling MCP** → **Keenable** → **Bright Data**.
    - **Vídeo do YouTube:** redirecione para a skill `/yt`.
-2. Garanta o frontmatter YAML com `resource_type` (`tool`, `github_repo`, `hf_resource`, `paper`, `book`, `video`, `website`, `concept`, `playbook`), `title`, `url` (ou `source_file`), `topics`, `status` e `tags`.
+2. Garanta o frontmatter YAML com `resource_type` (`tool`, `github_repo`, `hf_resource`, `paper`, `book`, `document`, `report`, `research`, `video`, `website`, `concept`, `playbook`), `title`, `url` (ou `source_file`), `topics`, `status` e `tags`.
    - Documentos longos vão para `datasets/docs/`; recursos curados (GitHub, HF, livros, artigos, sites) vão para `knowledge/recursos/`; ferramentas ativas vão para `knowledge/ferramentas/`.
 3. Execute `uv run scripts/utilitarios/lakehouse_index.py build` e retorne o link clicável + estatísticas de indexação.

@@ -356,23 +356,25 @@ def is_sponsor_line(line: str) -> bool:
 
 
 def generate_clean_summary(title: str, description: str, transcript_md: str) -> str:
-    """Extrai resumo limpo ignorando patrocínios, URLs, cupons e CTAs."""
+    """Extrai resumo limpo ignorando patrocínios, URLs, cupons, CTAs e timestamps."""
     if description:
         for raw_line in description.splitlines():
             line = raw_line.strip()
             if not is_sponsor_line(line):
                 return clean_summary_text(line)
 
-    # Fallback: primeiros trechos substantivos da transcrição
+    # Fallback: primeiros trechos substantivos da transcrição (remove [HH:MM:SS], [MM:SS] e [0.08s])
     plain_lines = []
     for line in transcript_md.splitlines():
         s = line.strip()
         if not s or s.startswith("#") or s.startswith("---"):
             continue
-        s = re.sub(r"^\[\d{2}:\d{2}(?::\d{2})?\]\s*", "", s)
+        s = re.sub(r"\[\d{2}:\d{2}(?::\d{2})?\]\s*", "", s)
+        s = re.sub(r"\[\d+(?:\.\d+)?s\]\s*", "", s)
+        s = re.sub(r"\s+", " ", s).strip()
         if not is_sponsor_line(s):
             plain_lines.append(s)
-        if len(" ".join(plain_lines)) >= 200:
+        if len(" ".join(plain_lines)) >= 220:
             break
     if plain_lines:
         return clean_summary_text(" ".join(plain_lines))
@@ -464,23 +466,28 @@ def rebuild_catalog() -> None:
         word_count = len(transcript_text.split())
         chapters_count = len(re.findall(r"^###\s+", transcript_text, re.MULTILINE))
         duration_min = fm.get("duration_min")
-        if not duration_min:
-            # Estima duração a partir do último timestamp da transcrição
+        if not duration_min or duration_min == "-":
+            # Estima duração a partir do último timestamp [HH:MM:SS]/[MM:SS] ou maior [123.4s]
             ts_matches = re.findall(r"\[(?:(\d{2}):)?(\d{2}):(\d{2})\]", transcript_text)
+            sec_matches = re.findall(r"\[(\d+(?:\.\d+)?)s\]", transcript_text)
             if ts_matches:
                 lh, lm, ls = ts_matches[-1]
                 total_sec = int(lh or 0) * 3600 + int(lm) * 60 + int(ls)
                 duration_min = max(1, round(total_sec / 60, 1))
+            elif sec_matches:
+                max_sec = max(float(x) for x in sec_matches)
+                duration_min = max(1, round(max_sec / 60, 1))
             else:
                 duration_min = "-"
 
-        # Verifica resumo atual e limpa se contiver CTA/patrocínio
+        # Verifica resumo atual e limpa se contiver CTA/patrocínio ou timestamps legados [0.08s]
         cur_summary = str(fm.get("summary") or "").strip()
         if not cur_summary:
             m_sum = re.search(r"##\s*📌\s*Assunto Resumido\s*\r?\n(.*?)\r?\n---", body, re.DOTALL)
             if m_sum:
                 cur_summary = m_sum.group(1).strip()
-        if not cur_summary or is_sponsor_line(cur_summary):
+        has_raw_ts = bool(re.search(r"\[\d+(?:\.\d+)?s\]", cur_summary))
+        if not cur_summary or is_sponsor_line(cur_summary) or has_raw_ts:
             clean_sum = generate_clean_summary(title, "", transcript_text)
         else:
             clean_sum = clean_summary_text(cur_summary)

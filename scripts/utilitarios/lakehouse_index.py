@@ -54,6 +54,8 @@ SCAN_DIRS = [
     "metodologia",
 ]
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
+FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 HEADING_RE = re.compile(r"^(#{2,3})\s+(.+)$", re.MULTILINE)
 
 
@@ -71,11 +73,13 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 
 
 def infer_resource_type(rel_path: str, fm: dict) -> str:
+    if rel_path.startswith("metodologia/templates/"):
+        return "template"
+    if rel_path.endswith("/README.md") or rel_path == "README.md":
+        return "index"
     explicit = fm.get("resource_type")
     if explicit:
         return str(explicit).strip().lower()
-    if rel_path.endswith("/README.md") or rel_path == "README.md":
-        return "index"
     if rel_path.startswith("yt_base/yt_lake/"):
         return "video"
     if rel_path.startswith("knowledge/ferramentas/"):
@@ -92,8 +96,6 @@ def infer_resource_type(rel_path: str, fm: dict) -> str:
         return "experiment"
     if rel_path.startswith("datasets/docs/"):
         return "document"
-    if rel_path.startswith("metodologia/templates/"):
-        return "template"
     if rel_path.startswith("metodologia/"):
         return "methodology"
     return "note"
@@ -259,25 +261,26 @@ def cmd_build() -> None:
             )
         )
 
-        # Chunks (ignora arquivos index para não poluir RAG)
-        if res_type != "index":
+        # Chunks e arestas (ignora index e template para não poluir RAG/grafo)
+        if res_type not in {"index", "template"}:
             chunks_rows.extend(chunk_markdown(rel_path, body))
 
-        # Arestas wikilink + related
-        for target in WIKILINK_RE.findall(body):
-            raw_links.append((rel_path, target.strip(), "wikilink"))
-        related = fm.get("related")
-        if isinstance(related, list):
-            for target in related:
-                t = str(target).strip().strip("[]")
-                if t:
-                    raw_links.append((rel_path, t, "related"))
+            # Remove blocos/spans de código antes de extrair wikilinks
+            body_no_code = INLINE_CODE_RE.sub("", FENCED_CODE_RE.sub("", body))
+            for target in WIKILINK_RE.findall(body_no_code):
+                raw_links.append((rel_path, target.strip(), "wikilink"))
+            related = fm.get("related")
+            if isinstance(related, list):
+                for target in related:
+                    t = str(target).strip().strip("[]")
+                    if t:
+                        raw_links.append((rel_path, t, "related"))
 
-        # Tópicos compartilhados (evita ruído com tópicos ultra-comuns)
-        for topic in topics_list:
-            clean_t = str(topic).strip().lower()
-            if clean_t:
-                topic_map[clean_t].append(rel_path)
+            # Tópicos compartilhados (evita ruído com tópicos ultra-comuns)
+            for topic in topics_list:
+                clean_t = str(topic).strip().lower()
+                if clean_t:
+                    topic_map[clean_t].append(rel_path)
 
     edges_set: set[tuple[str, str, str, str]] = set()
     for src, target, rel_type in raw_links:
@@ -419,7 +422,6 @@ def cmd_search(
     use_chunks: bool,
 ) -> None:
     con = ensure_db()
-    where_clauses = ["score IS NOT NULL"]
     params: list = [query]
 
     if use_chunks:

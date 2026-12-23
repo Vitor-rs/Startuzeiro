@@ -5,7 +5,7 @@ resource_type: video
 title: Agentic AI – Complete Course for Beginners
 channel: freeCodeCamp.org
 publish_date: Jul 30, 2026
-duration_min: '-'
+duration_min: 1455.8
 word_count: 277900
 chapters_count: 0
 views: 341,960 views
