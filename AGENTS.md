@@ -18,7 +18,8 @@ Ao pesquisar ou extrair conteúdo web/empresarial, siga sempre esta ordem:
 *(Firecrawl e TranscriptAPI foram removidos deste projeto.)*
 
 ## 4. Ingestão de Documentos e Lakehouse
-- PDFs, EPUBs, MOBI, XPS, FB2 e CBZ devem usar **PyMuPDF4LLM** via `uv run scripts/utilitarios/doc_to_markdown.py`.
+- **PDFs e documentos:** usam **PyMuPDF4LLM** via `uv run scripts/utilitarios/doc_to_markdown.py` (EPUB usa MarkItDown direto com `page_count` real via PyMuPDF).
+- **Livros em Modo Híbrido (padrão automático):** arquivos `.epub`/`.mobi`/`.fb2` ou `--type book` nunca copiam binários para o repositório — o Markdown integral vai para `datasets/processed/books/` (**gitignored e fora do BM25**) e apenas a ficha Silver `BOOK-XXX` (`knowledge/recursos/livro-*.md`) entra no Git e no Lakehouse. Use `--full` somente se quiser o texto inteiro em `datasets/docs/`.
 - Antes de pesquisar um tema do zero, consulte o Lakehouse: `uv run scripts/utilitarios/lakehouse_index.py search "<tema>" --hops 1`.
 - Ao adicionar ou atualizar notas/recursos/pesquisas/vídeos, rode `uv run scripts/utilitarios/lakehouse_index.py build`.
 

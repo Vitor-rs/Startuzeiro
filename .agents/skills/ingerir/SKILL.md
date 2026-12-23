@@ -17,7 +17,8 @@ uv run scripts/utilitarios/ingest_router.py "<arquivo_ou_url>" --profile auto
 - Use `--transcribe-engine gemini|none` para áudio/vídeo local (padrão: `gemini` via `audio_transcribe.py` / `gemini-transcribe-1`).
 
 ## Motores Especializados (diretos)
-- **PDF/EPUB/MOBI/XPS/FB2/CBZ/Office:** `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report> --index` (usa **PyMuPDF4LLM** + MarkItDown e detecta PDF escaneado com `needs_ocr: true`).
+- **Livros (`.epub`/`.mobi`/`.fb2` ou `--type book` — Modo Híbrido automático):** `uv run scripts/utilitarios/ingest_router.py "<livro.epub>"` ou `uv run scripts/utilitarios/doc_to_markdown.py "<livro.epub>" --type book --hybrid [--slug ...] [--title ...] [--author ...] [--year ...] --index`. Salva o integral em `datasets/processed/books/` (gitignored, fora do BM25) e gera a ficha `knowledge/recursos/livro-<slug>.md` (`BOOK-XXX`) para curadoria (`status: curado`). Use `--full` apenas se desejar o texto inteiro em `datasets/docs/`.
+- **PDF / Office / documentos curtos:** `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <paper|document|report> --index` (usa **PyMuPDF4LLM** em PDF + MarkItDown em Office e detecta PDF escaneado com `needs_ocr: true`).
 - **Áudio / Vídeo local (`gemini-transcribe-1`):** `uv run scripts/utilitarios/audio_transcribe.py "<arquivo>" --mode verbatim|smart [--speakers] [--timestamps] [--lang pt-BR] [--vocab "termos"]`.
 - **Instagram (sem login):** `uv run scripts/utilitarios/ig_ingest.py "<url_instagram>" [--transcribe]`.
 - **Vídeo do YouTube:** redirecione para a skill `/yt` (`yt_transcribe_and_catalog.py`).

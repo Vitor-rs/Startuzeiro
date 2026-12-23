@@ -96,8 +96,9 @@ uv run scripts/utilitarios/lakehouse_index.py search "pricing" --chunks --top 5
 # Reconstruir índice DuckDB
 uv run scripts/utilitarios/lakehouse_index.py build
 
-# Converter PDF/EPUB para Markdown (PyMuPDF4LLM)
-uv run scripts/utilitarios/doc_to_markdown.py "caminho/livro.epub" --type book
+# Converter livro em Modo Híbrido automático (integral gitignored + ficha BOOK-XXX)
+uv run scripts/utilitarios/doc_to_markdown.py "caminho/livro.epub" --type book --index
+# (Use --full para salvar o texto integral em datasets/docs/)
 
 # SQL rápido em CSV/JSON/Parquet ou no Lakehouse
 uv run scripts/utilitarios/duckdb_query.py "SELECT resource_type, count(*) FROM resources GROUP BY 1" -d datasets/lakehouse.duckdb --format markdown

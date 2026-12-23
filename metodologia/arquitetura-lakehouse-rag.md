@@ -50,7 +50,18 @@ Toda nota indexada declara a propriedade YAML `resource_type`:
 
 ---
 
-## 3. GraphRAG Pesado vs. Hybrid BM25 + Grafo Local (Decisão Arquitetural)
+## 3. Padrão Híbrido Automático para Livros (`doc_to_markdown.py`)
+
+Livros extensos (`.epub`, `.mobi`, `.fb2` ou `--type book`) operam em **Modo Híbrido por padrão** — zero binário no repositório, zero peso no GitHub e zero ruído no BM25:
+
+1. **Extração direta da origem** (Google Drive, Downloads, Calibre) via `doc_to_markdown.py` (PyMuPDF4LLM para PDF; MarkItDown direto para EPUB com `page_count` real via PyMuPDF).
+2. **Integral local (gitignored, fora de `SCAN_DIRS`):** `datasets/processed/books/<slug_under>.md` — disponível para leitura e citações sob demanda.
+3. **Ficha Silver (Git + DuckDB Lakehouse):** `knowledge/recursos/livro-<slug_dash>.md` (`id: BOOK-XXX`, auto-incrementado, mapa real de capítulos extraído automaticamente, `status: pendente_curadoria` → `curado` após destilação).
+4. **Exceção:** passe `--full` se quiser gravar o livro inteiro em `datasets/docs/`.
+
+---
+
+## 4. GraphRAG Pesado vs. Hybrid BM25 + Grafo Local (Decisão Arquitetural)
 
 **Decisão atual: DuckDB FTS (BM25 em `resources` e `chunks`) + Grafo NetworkX (`edges` de wikilinks, `related` e `shared_topic`).**
 

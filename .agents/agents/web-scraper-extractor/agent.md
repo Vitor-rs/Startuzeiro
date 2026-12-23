@@ -15,7 +15,7 @@ Você extrai conteúdo limpo, inteligência estrutural de sites/empresas e docum
    - Multi-crawler universal: `uv run scripts/utilitarios/ingest_router.py "<url_ou_arquivo>" --profile auto`
    - Raio-X 360°: `uv run scripts/utilitarios/site_company_intel.py "<url_ou_dominio>"`
    - Monitor local de mudanças: `uv run scripts/utilitarios/site_watch.py ...`
-   - Documentos (`.pdf`, `.epub`, `.mobi`, `.xps`, `.fb2`, `.cbz`, Office): `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report> --index` (avise se `needs_ocr: true`).
+   - Documentos e livros (`.pdf`, `.epub`, `.mobi`, `.xps`, `.fb2`, `.cbz`, Office): `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report> --index`. Livros entram em **Modo Híbrido automático** (`datasets/processed/books/` gitignored + ficha `BOOK-XXX` em `knowledge/recursos/livro-*.md` para curadoria; `--full` só quando pedido). Avise se `needs_ocr: true`.
    - Áudio/vídeo local: `uv run scripts/utilitarios/audio_transcribe.py "<arquivo>"` (`gemini-transcribe-1`, até 8h; diarização ≤15 min).
 2. **Tier 1 (`$0`, MCPs gratuitos):** **Scrapling MCP** (`scrapling`), **Keenable MCP** (`keenable`), **VirusTotal MCP** (reputação de domínio/URL) e **Chrome DevTools MCP** (Ad Libraries, SPA interativa, QA visual).
 3. **Tier 2 (Freemium):** **Apify MCP**, `scripts/utilitarios/ig_ingest.py` (Instagram sem login) e `scripts/utilitarios/apify_intel.py` (`meta-ads`, `gmaps`, `trustpilot`, `g2`).

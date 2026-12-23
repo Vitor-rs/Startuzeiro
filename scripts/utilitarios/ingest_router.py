@@ -613,6 +613,16 @@ def main() -> None:
         default="gemini",
         help="Motor de transcrição para áudio/vídeo local (padrão: gemini — gemini-transcribe-1)",
     )
+    parser.add_argument(
+        "--hybrid",
+        action="store_true",
+        help="Força Modo Híbrido em documentos/livros (integral gitignored + ficha BOOK-XXX)",
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="Força Modo Integral em datasets/docs/ mesmo para livros",
+    )
     parser.add_argument("-o", "--output", help="Caminho de saída da nota Markdown")
     parser.add_argument("--no-index", action="store_true", help="Não reconstrói datasets/lakehouse.duckdb")
     args = parser.parse_args()
@@ -631,6 +641,10 @@ def main() -> None:
     # 1. Delegações diretas para scripts existentes
     if kind == "local_doc":
         cmd = ["uv", "run", str(SCRIPT_DIR / "doc_to_markdown.py"), args.target]
+        if args.hybrid:
+            cmd.append("--hybrid")
+        if args.full:
+            cmd.append("--full")
         if args.output:
             cmd.extend(["-o", args.output])
         if not args.no_index:
