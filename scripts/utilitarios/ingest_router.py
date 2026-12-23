@@ -609,9 +609,9 @@ def main() -> None:
     parser.add_argument("--allow-apify", action="store_true", help="Permite delegar Instagram ao ig_ingest.py (Apify)")
     parser.add_argument(
         "--transcribe-engine",
-        choices=["none", "gemini", "whisperx", "assemblyai"],
-        default="none",
-        help="Ponto de extensão para transcrição local de áudio/vídeo",
+        choices=["gemini", "none"],
+        default="gemini",
+        help="Motor de transcrição para áudio/vídeo local (padrão: gemini — gemini-transcribe-1)",
     )
     parser.add_argument("-o", "--output", help="Caminho de saída da nota Markdown")
     parser.add_argument("--no-index", action="store_true", help="Não reconstrói datasets/lakehouse.duckdb")
@@ -664,6 +664,14 @@ def main() -> None:
         sys.exit(res.returncode)
 
     if kind == "local_media":
+        if args.transcribe_engine == "gemini":
+            cmd = ["uv", "run", str(SCRIPT_DIR / "audio_transcribe.py"), args.target]
+            if args.output:
+                cmd.extend(["-o", args.output])
+            if args.no_index:
+                cmd.append("--no-index")
+            res = subprocess.run(cmd, cwd=str(REPO_ROOT))
+            sys.exit(res.returncode)
         p = Path(args.target)
         raw_dir.mkdir(parents=True, exist_ok=True)
         size_mb = round(p.stat().st_size / (1024 * 1024), 2)
@@ -673,8 +681,8 @@ def main() -> None:
             "profile": profile,
             "size_mb": size_mb,
             "transcribe_engine": args.transcribe_engine,
-            "status": "pending_transcription" if args.transcribe_engine == "none" else "extension_stub",
-            "options_available": ["whisperx (local GPU/CPU)", "gemini (API/audio)", "assemblyai (API, ASSEMBLYAI_API_KEY)"],
+            "status": "pending_transcription",
+            "options_available": ["gemini (gemini-transcribe-1 via audio_transcribe.py)"],
         }
         write_manifest(raw_dir, manifest)
         out_path = Path(args.output) if args.output else (DEFAULT_RECURSOS_DIR / f"media-{slug}.md")
@@ -691,8 +699,7 @@ def main() -> None:
         out_path.write_text(
             "---\n" + yaml.safe_dump(fm, allow_unicode=True, sort_keys=False).strip() + "\n---\n\n"
             + f"# Mídia Local: `{p.name}` ({size_mb} MB)\n\n"
-            + f"- **Motor solicitado:** `{args.transcribe_engine}`\n"
-            + "- **Opções preparadas (a escolher):** `whisperx` (local), `gemini` (API), `assemblyai` (`ASSEMBLYAI_API_KEY` no GCP Secret Manager).\n"
+            + f"- **Motor solicitado:** `{args.transcribe_engine}` (use `--transcribe-engine gemini` ou `audio_transcribe.py`)\n"
             + f"- **Manifest Bronze:** `{raw_dir.as_posix()}/manifest.json`\n",
             encoding="utf-8",
         )

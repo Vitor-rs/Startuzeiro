@@ -14,11 +14,12 @@ uv run scripts/utilitarios/ingest_router.py "<arquivo_ou_url>" --profile auto
 - Use `--profile standard` para docs, GitHub, Hugging Face, Reddit ou artigos.
 - Use `--profile deep --intel` para empresas, landing pages, lojas e concorrentes (acopla `site_company_intel.py`).
 - Use `--allow-apify` se a URL for do Instagram e quiser autorizar consumo na cota grátis da Apify.
-- Use `--transcribe-engine none|gemini|whisperx|assemblyai` para áudio/vídeo local (ponto de extensão).
+- Use `--transcribe-engine gemini|none` para áudio/vídeo local (padrão: `gemini` via `audio_transcribe.py` / `gemini-transcribe-1`).
 
 ## Motores Especializados (diretos)
 - **PDF/EPUB/MOBI/XPS/FB2/CBZ/Office:** `uv run scripts/utilitarios/doc_to_markdown.py "<arquivo>" --type <book|paper|document|report> --index` (usa **PyMuPDF4LLM** + MarkItDown e detecta PDF escaneado com `needs_ocr: true`).
-- **Instagram (sem login):** `uv run scripts/utilitarios/ig_ingest.py "<url_instagram>"`.
+- **Áudio / Vídeo local (`gemini-transcribe-1`):** `uv run scripts/utilitarios/audio_transcribe.py "<arquivo>" --mode verbatim|smart [--speakers] [--timestamps] [--lang pt-BR] [--vocab "termos"]`.
+- **Instagram (sem login):** `uv run scripts/utilitarios/ig_ingest.py "<url_instagram>" [--transcribe]`.
 - **Vídeo do YouTube:** redirecione para a skill `/yt` (`yt_transcribe_and_catalog.py`).
 - **Fallback se bloqueado/SPA severa:** **Keenable MCP** → **Chrome DevTools MCP** → (Tier 3 Pago Fallback) **Bright Data MCP**. Nunca burlar login, age-gate ou CAPTCHA.
 

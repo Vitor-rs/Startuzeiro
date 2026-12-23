@@ -11,8 +11,10 @@ O Startuzeiro organiza **todo** conhecimento (vídeos, PDFs, EPUBs, sites, repos
     - `datasets/raw/ingest_<YYYYMMDD>_<slug>/` (`manifest.json`, `raw_content.md`, `raw_intel.json`)
     - `datasets/raw/intel_<slug>_<YYYYMMDD>/` (`raw_intel.json` — Raio-X 360°)
     - `datasets/raw/apify_<modo>_<slug>_<YYYYMMDD>/` (`items.json` — meta-ads, gmaps, trustpilot, g2)
-    - `datasets/raw/ig_<shortCode>/` (mídia Instagram via `ig_ingest.py`)
+    - `datasets/raw/ig_<shortCode>/` (mídia Instagram via `ig_ingest.py`, transcrição opcional via `--transcribe`)
+    - `datasets/raw/transcribe_<YYYYMMDD>_<slug>/` (`transcript_raw.json` — `gemini-transcribe-1`)
   - `datasets/processed/watches/<slug>/` (snapshots e diffs locais do `site_watch.py` — gitignored)
+  - `datasets/processed/books/` (Markdown integral de livros em modo híbrido — gitignored, fora do BM25)
   - `datasets/docs/` (Markdown convertido de PDF/EPUB/MOBI via **PyMuPDF4LLM** ou Office via MarkItDown)
   - `yt_base/yt_lake/` (transcrições gratuitas completas segmentadas por capítulos/seções de 15 min)
 - **Silver (curado / classificado):**

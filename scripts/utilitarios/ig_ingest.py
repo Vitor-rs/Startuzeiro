@@ -121,6 +121,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extrator de posts/carrosséis/Reels do Instagram via Apify (sem login).")
     parser.add_argument("url", help="URL do post ou Reel do Instagram")
     parser.add_argument("--no-download-media", action="store_true", help="Não baixa vídeo/imagens para datasets/raw/")
+    parser.add_argument("--transcribe", action="store_true", help="Transcreve vídeos/Reels baixados usando gemini-transcribe-1")
     parser.add_argument("--no-index", action="store_true", help="Não reconstrói datasets/lakehouse.duckdb automaticamente")
     args = parser.parse_args()
 
@@ -239,6 +240,28 @@ def main() -> None:
     media_section = "\n".join(f"- `{m}`" for m in saved_media) if saved_media else "*(nenhuma mídia baixada)*"
     alt_section = "\n".join(alt_lines) if alt_lines else "*(sem texto alternativo retornado)*"
 
+    transcript_section = "*(Pendente de leitura multimodal ou revisão.)*"
+    if args.transcribe and saved_media:
+        video_files = [REPO_ROOT / m for m in saved_media if m.lower().endswith(".mp4")]
+        if video_files:
+            tx_parts: list[str] = []
+            tx_script = REPO_ROOT / "scripts" / "utilitarios" / "audio_transcribe.py"
+            for vf in video_files:
+                tmp_tx_md = media_dir / f"{vf.stem}_transcript.md"
+                print(f"[INFO] Transcrevendo '{vf.name}' via gemini-transcribe-1...")
+                tres = subprocess.run(
+                    ["uv", "run", str(tx_script), str(vf), "--mode", "verbatim", "--timestamps", "--no-index", "-o", str(tmp_tx_md)],
+                    cwd=str(REPO_ROOT),
+                )
+                if tres.returncode == 0 and tmp_tx_md.exists():
+                    raw_tx = tmp_tx_md.read_text(encoding="utf-8", errors="replace")
+                    body_tx = raw_tx.split("## Transcrição", 1)[-1].strip() if "## Transcrição" in raw_tx else raw_tx
+                    tx_parts.append(f"### `{vf.name}`\n\n{body_tx}")
+                else:
+                    tx_parts.append(f"### `{vf.name}`\n\n*(falha ao transcrever via gemini-transcribe-1; exit={tres.returncode})*")
+            if tx_parts:
+                transcript_section = "\n\n".join(tx_parts)
+
     md = (
         "---\n"
         + yaml.safe_dump(fm, allow_unicode=True, sort_keys=False).strip()
@@ -257,8 +280,8 @@ def main() -> None:
         + "\n\n---\n\n## Textos Alternativos (Alt)\n\n"
         + alt_section
         + "\n\n---\n\n## Transcrição / Conteúdo Visual\n\n"
-        + "*(Pendente de leitura multimodal ou revisão.)*\n\n"
-        + "---\n\n## Conexões\n- [[dashboards/Lakehouse-Recursos.base]]\n"
+        + transcript_section
+        + "\n\n---\n\n## Conexões\n- [[dashboards/Lakehouse-Recursos.base]]\n"
     )
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

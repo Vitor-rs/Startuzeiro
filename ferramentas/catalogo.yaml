@@ -1,6 +1,6 @@
 # ========================================================
 # Catálogo Oficial de Ferramentas Ativas — Startuzeiro v2
-# Total de Ferramentas Ativas: 47 (Arquivadas: 19)
+# Total de Ferramentas Ativas: 48 (Arquivadas: 19)
 # ========================================================
 
 - id: FER-001
@@ -518,3 +518,16 @@
     de preços/LPs) e apify_intel.py (meta-ads, gmaps, trustpilot, g2).
   potencial_startuzeiro: Tier 0 ($0) + Tier 2 (Freemium) — espinha dorsal de coleta
     e inteligência 360° conectada ao DuckDB Lakehouse.
+- id: FER-067
+  nome: Gemini Transcribe 1
+  slug: gemini-transcribe-1
+  categoria: audio-voz
+  tipo: api-google-genai
+  status: ativo
+  url: https://aistudio.google.com/docs/transcribe
+  descricao: Modelo dedicado ASR da API Gemini (v1beta, até 8h por requisição, 93
+    idiomas, timestamps por palavra, diarização até 8 falantes <=15 min, vocabulário
+    customizado até 1.000 termos e modo smart).
+  potencial_startuzeiro: Motor oficial de transcrição de áudios, vídeos locais e Reels
+    via scripts/utilitarios/audio_transcribe.py (GEMINI_API_KEY no GCP Secret Manager
+    startuzeiro-lab).

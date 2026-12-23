@@ -68,6 +68,7 @@ def convert_with_pymupdf(file_path: Path) -> tuple[str, int]:
     import pymupdf
     import pymupdf4llm
 
+    pymupdf.TOOLS.mupdf_display_errors(False)
     with pymupdf.open(str(file_path)) as doc:
         page_count = len(doc)
     md_text = pymupdf4llm.to_markdown(str(file_path))
