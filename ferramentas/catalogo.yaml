@@ -1,6 +1,6 @@
 # ========================================================
 # Catálogo Oficial de Ferramentas Ativas — Startuzeiro v2
-# Total de Ferramentas Ativas: 48 (Arquivadas: 19)
+# Total de Ferramentas Ativas: 49 (Arquivadas: 19)
 # ========================================================
 
 - id: FER-001
@@ -531,3 +531,16 @@
   potencial_startuzeiro: Motor oficial de transcrição de áudios, vídeos locais e Reels
     via scripts/utilitarios/audio_transcribe.py (GEMINI_API_KEY no GCP Secret Manager
     startuzeiro-lab).
+- id: FER-068
+  nome: theSVG
+  slug: thesvg
+  categoria: design-assets
+  tipo: open-source
+  status: avaliar
+  url: https://thesvg.org/
+  descricao: Biblioteca open-source (MIT, 3.571 stars) com 8.100+ logos de marcas,
+    ícones de nuvem (AWS/Azure/GCP/K8s), bandeiras e UI icons (15.100+ variantes)
+    via CDN, REST JSON sem auth, CLI, React/Vue/Svelte/React Native, Iconify e MCP
+    server.
+  potencial_startuzeiro: Acelerador de UI para MVPs/micro-SaaS, landing pages (com
+    Stitch/Mobbin/Impeccable), diagramas Mermaid e pitch decks/tabelas de concorrentes.

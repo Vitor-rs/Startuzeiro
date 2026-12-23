@@ -9,6 +9,8 @@ Este guia configura o **Startuzeiro v2** em qualquer máquina Windows (desktop o
 - **Google Antigravity** (App + CLI `agy`)
 - **Git** e conta autenticada no GitHub (`gh auth login` ou plugin `github`)
 - **uv** (`powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`)
+- **Node.js** (22+, necessário para o launcher stdio do MCP `apify`: `apify_mcp_launcher.mjs`)
+- **`ffmpeg` / `ffprobe`** (necessários para extrair áudio e medir duração de vídeos/Reels em `audio_transcribe.py` com `gemini-transcribe-1`)
 - **Google Cloud CLI (`gcloud`)** autenticado (`gcloud auth login`) para puxar segredos do projeto `startuzeiro-lab`
 - **Obsidian** (com **Bases** ativado em *Core plugins* + plugin comunitário `obsidian-git` para sincronizar notas)
 
@@ -23,11 +25,13 @@ cd Startuzeiro
 ```
 
 O script faz:
-1. Confere `uv`, `git`, `agy`, `gcloud` e `obsidian`.
+1. Confere `uv`, `git`, `agy`, `gcloud`, `obsidian`, `node`, `ffmpeg` e `ffprobe`.
 2. Instala `scrapling[all]` (via `uv tool`) + navegadores (`scrapling install`).
-3. Registra o servidor MCP local `scrapling` no Antigravity (`agy mcp add scrapling ...`).
+3. Registra os servidores MCP locais `scrapling` e `apify` (via `apify_mcp_launcher.mjs`, sem chave hardcoded) no Antigravity.
 4. Sincroniza seus segredos do **Google Cloud Secret Manager** (`--project=startuzeiro-lab`, prefixo `startuzeiro-`) direto para o `.env` local — **sem alterar seu projeto global do `gcloud`** (como `datalab`).
 5. Constrói o índice local **DuckDB Lakehouse** (`datasets/lakehouse.duckdb`).
+
+> **Nota sobre livros (Modo Híbrido):** apenas as fichas curadas `BOOK-XXX` (`knowledge/recursos/livro-*.md`) são sincronizadas via Git. Os Markdowns integrais ficam localmente em `datasets/processed/books/` (gitignored e fora do BM25).
 
 > **Importante:** Nunca coloque chaves reais em `.env.example`, scripts ou notas Markdown. O arquivo `.env` está no `.gitignore` e existe um hook `PreToolUse` (`.agents/hooks.json`) que bloqueia commits com padrões de segredos.
 

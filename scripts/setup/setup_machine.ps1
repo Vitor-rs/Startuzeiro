@@ -21,7 +21,7 @@ Write-Host "`n=== Startuzeiro v2 — Setup de Máquina ===" -ForegroundColor Cya
 Write-Host "Repositório: $RepoRoot"
 
 # 1. Verificar ferramentas base
-$Tools = @("uv", "git", "agy", "gcloud", "obsidian")
+$Tools = @("uv", "git", "agy", "gcloud", "obsidian", "node", "ffmpeg", "ffprobe")
 foreach ($t in $Tools) {
     $cmd = Get-Command $t -ErrorAction SilentlyContinue
     if ($cmd) {

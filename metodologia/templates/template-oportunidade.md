@@ -27,6 +27,7 @@ tags: [oportunidade, nicho]
 
 ## 2. A Dor & O Público-Alvo (ICP)
 - **ICP:**
+- **Nonpersona (quem NÃO atender):**
 - **Dor urgente:**
 - **Custo de não resolver:**
 - **Evidência real de disposição a pagar:**

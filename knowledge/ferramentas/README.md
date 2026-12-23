@@ -1,6 +1,6 @@
 # Índice de Ferramentas Ativas — Startuzeiro v2
 
-**Total ativo:** 48 ferramentas (fonte única: [`ferramentas/catalogo.yaml`](../../ferramentas/catalogo.yaml)).
+**Total ativo:** 49 ferramentas (fonte única: [`ferramentas/catalogo.yaml`](../../ferramentas/catalogo.yaml)).
 **Arquivadas (fora de escopo):** 19 itens em [`archive/ferramentas-arquivadas/`](../../archive/ferramentas-arquivadas/README.md).
 
 | ID | Ferramenta | Categoria | Tipo | Status | URL |
@@ -16,6 +16,7 @@
 | `FER-065` | [[knowledge/ferramentas/virustotal\|VirusTotal MCP]] | `osint-investigacao` | `saas-freemium-mcp` | `ativo` | [Link](https://www.virustotal.com) |
 | `FER-066` | [[knowledge/ferramentas/startuzeiro-intel-suite\|Startuzeiro Multi-Crawler & Intel Suite]] | `scraping-automacao` | `local-pep723` | `ativo` | [Link](https://github.com/Vitor-rs/Startuzeiro) |
 | `FER-067` | [[knowledge/ferramentas/gemini-transcribe-1\|Gemini Transcribe 1]] | `audio-voz` | `api-google-genai` | `ativo` | [Link](https://aistudio.google.com/docs/transcribe) |
+| `FER-068` | [[knowledge/ferramentas/thesvg\|theSVG]] | `design-assets` | `open-source` | `avaliar` | [Link](https://thesvg.org/) |
 | `FER-001` | [[knowledge/ferramentas/viralityai\|ViralityAI]] | `video-conteudo` | `saas-freemium` | `avaliar` | [Link](https://viralityai.net/) |
 | `FER-002` | [[knowledge/ferramentas/upscale-media\|Upscale.media]] | `design-assets` | `saas-freemium` | `avaliar` | [Link](https://www.upscale.media/pt) |
 | `FER-004` | [[knowledge/ferramentas/netryx-astra-v2\|Netryx Astra V2]] | `osint-investigacao` | `open-source` | `avaliar` | [Link](https://github.com/sparkyniner/Netryx-Astra-V2-Geolocation-Tool) |
